@@ -1,0 +1,239 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ENARA - AI Teaching Infrastructure</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Cairo:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#00458e",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#aac7ff",
+                        "background": "#f9f9f9",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-surface": "#1b1b1b",
+                        "tertiary-fixed": "#ffe16d",
+                        "error": "#ba1a1a",
+                        "primary": "#003d7f",
+                        "secondary-fixed-dim": "#aec6ff",
+                        "surface-bright": "#f9f9f9",
+                        "tertiary-container": "#c8a900",
+                        "on-secondary-container": "#002a62",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#705d00",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "secondary-container": "#5391ff",
+                        "inverse-primary": "#aac7ff",
+                        "primary-fixed": "#d7e3ff",
+                        "outline-variant": "#c2c6d4",
+                        "surface-container": "#eeeeee",
+                        "surface-dim": "#dadada",
+                        "primary-container": "#0054aa",
+                        "on-primary-container": "#b2ccff",
+                        "on-primary-fixed": "#001b3e",
+                        "on-background": "#1b1b1b",
+                        "on-surface-variant": "#424752",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-low": "#f3f3f3",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#001a42",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "inverse-surface": "#303030",
+                        "outline": "#727783",
+                        "on-tertiary-fixed": "#221b00",
+                        "tertiary-fixed-dim": "#e8c404",
+                        "secondary": "#005ac3",
+                        "surface-tint": "#175db3",
+                        "on-tertiary-container": "#4b3e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap-mobile": "64px",
+                        "grid-gutter": "24px",
+                        "container-max": "1280px",
+                        "section-gap-desktop": "120px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "arabic-headline": ["Cairo"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "arabic-body": ["Cairo"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-technical": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "arabic-headline": ["32px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "arabic-body": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-technical": ["12px", { "lineHeight": "1.0", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+        .ink-border { border: 1px solid rgba(0,0,0,0.1); }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-white/70 dark:bg-surface/70 fixed top-0 w-full z-50 h-20 backdrop-blur-xl border-b border-black/10 dark:border-white/10 shadow-sm flex items-center justify-between px-8 max-w-container-max mx-auto left-0 right-0">
+<div class="flex items-center gap-4">
+<img alt="ENARA Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6EEPJbPnam0_tf0blDjIPrcRtYwkKCWs-PxBVeYROZOyMAkXCRFuByZ8EZo5VzQTCPHJFHnS4ZU9zpMh8EE-ExJVzEvL7ZEsjM3w_Kc_73it37jjpLiU4bteunnccBqv-EWJHekfhNIuWcL9BmJb8CJRyAdqpvowGq-OpjgQT79ETK9fZzGYZ2kdF7QVFrQSB5k7uQ7XQ_TiIL0iepR2Or-Z8J0qyvf2NzKJF1hy8fGcMMKcMbrtJQDaLsfSOBfXVFtU">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">ENARA</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary font-body-md text-body-md active:scale-95 transition-transform" href="#">Platform</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary font-body-md text-body-md hover:bg-surface-container-low/50 transition-colors duration-200 px-3 py-2 rounded-DEFAULT active:scale-95 transition-transform" href="#">How It Works</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary font-body-md text-body-md hover:bg-surface-container-low/50 transition-colors duration-200 px-3 py-2 rounded-DEFAULT active:scale-95 transition-transform" href="#">For Institutions</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary font-body-md text-body-md hover:bg-surface-container-low/50 transition-colors duration-200 px-3 py-2 rounded-DEFAULT active:scale-95 transition-transform" href="#">Governance</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary font-body-md text-body-md hover:bg-surface-container-low/50 transition-colors duration-200 px-3 py-2 rounded-DEFAULT active:scale-95 transition-transform" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="hidden lg:block text-primary font-body-md font-semibold px-4 py-2 hover:bg-surface-container-low/50 rounded-DEFAULT transition-colors active:scale-95">Ask ENARA</button>
+<button class="bg-primary-container text-on-primary-container font-body-md font-semibold px-6 py-2 rounded-DEFAULT hover:bg-primary transition-colors active:scale-95">Request a Demo</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="pt-32 pb-section-gap-desktop relative max-w-container-max mx-auto px-8 w-full bg-grid-pattern">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-grid-gutter items-center">
+<div class="lg:col-span-6 flex flex-col gap-6 z-10">
+<span class="font-label-technical text-label-technical text-primary uppercase tracking-widest">AI TEACHING INFRASTRUCTURE</span>
+<h1 class="font-display-lg text-display-lg text-on-background max-w-2xl leading-tight">Your best teaching. <br> Available to every learner.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    ENARA provides institutional-grade AI infrastructure that scales the Socratic method, personalized feedback, and continuous assessment across your entire curriculum.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-primary-container text-on-primary-container font-body-md font-semibold px-8 py-3 rounded-DEFAULT hover:bg-primary transition-colors shadow-sm">Request a Demo</button>
+<button class="border border-outline text-on-surface font-body-md font-semibold px-8 py-3 rounded-DEFAULT hover:bg-surface-container-low transition-colors">Explore the Platform</button>
+</div>
+<div class="pt-8 flex items-center gap-4 text-on-surface-variant font-label-technical text-label-technical">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span>SOC2 COMPLIANT · ENTERPRISE GRADE SECURITY</span>
+</div>
+</div>
+<div class="lg:col-span-6 relative z-10 mt-12 lg:mt-0">
+<div class="bg-surface-container-lowest ink-border rounded-xl shadow-lg overflow-hidden flex flex-col h-[600px] relative">
+<div class="p-4 border-b border-black/10 flex items-center justify-between bg-surface-bright">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="font-label-technical text-label-technical text-on-surface font-semibold">ENARA AI Guide</span>
+</div>
+<div class="flex gap-2">
+<button class="p-1 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span></button>
+</div>
+</div>
+<div class="flex-grow relative bg-surface-container-low overflow-hidden">
+<img alt="ENARA AI Guide Avatar" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALFex56IVQTOC9ehCZ2HksMI3TyIrvw8j19idqVdC_dUgX8iKHNLfVEFVrOntqtBTBpkbzMC7OeQBBngY9kbH6mhp3BtRQNAjQwy-_VO3X_Bzv5DHn9H2eLBI0p8KGU90OigSYE6AoTrU76MfGkphyuM1xM7F7NCkDsofNFJz--QGknOJMH5ripbgOz6ujjdpknG__YMjURJjlrOSVtnvVcHuNbNGAPC3aWl7dl3mmG2SXQ-mUXagThQWmgQWOOw39dxU">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+<div class="flex gap-2 bg-white/20 backdrop-blur-md p-2 rounded-lg ink-border">
+<div class="w-1 h-4 bg-white rounded-full animate-[bounce_1s_infinite]"></div>
+<div class="w-1 h-6 bg-white rounded-full animate-[bounce_1.2s_infinite]"></div>
+<div class="w-1 h-3 bg-white rounded-full animate-[bounce_0.8s_infinite]"></div>
+<div class="w-1 h-5 bg-white rounded-full animate-[bounce_1.1s_infinite]"></div>
+</div>
+<div class="flex gap-3">
+<button class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/30 transition-colors ink-border">
+<span class="material-symbols-outlined" data-icon="mic_off">mic_off</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-error flex items-center justify-center text-white hover:bg-error-container hover:text-on-error-container transition-colors shadow-md">
+<span class="material-symbols-outlined" data-icon="call_end">call_end</span>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-bright border-t border-black/10">
+<p class="font-label-technical text-label-technical text-on-surface-variant mb-3 uppercase tracking-wider">Suggested Actions</p>
+<div class="flex flex-col gap-2">
+<button class="text-left px-4 py-3 rounded-lg border border-outline-variant hover:border-primary hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors font-body-md text-sm text-on-surface">"Show me how a student experiences a difficult physics concept."</button>
+<button class="text-left px-4 py-3 rounded-lg border border-outline-variant hover:border-primary hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors font-body-md text-sm text-on-surface">"How do you handle curriculum integration?"</button>
+</div>
+</div>
+</div>
+<!-- Decorative element behind panel -->
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-secondary-fixed-dim/30 rounded-full blur-3xl -z-10"></div>
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-tertiary-fixed-dim/20 rounded-full blur-3xl -z-10"></div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim border-t border-black/10 w-full py-section-gap-desktop flat no shadows">
+<div class="max-w-container-max mx-auto px-8 grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+<div class="md:col-span-4 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<img alt="ENARA Logo" class="h-6 w-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0X0V3XD9OGh76qWIIVb5-YsLG5wSlIEwKuPftygKLbLe3QZe2ZRpKASaF385CAT-t5vDtziaJGSMn6-Mz4Z73nNYeylwrnANkCnum3fnOFRtuS9d4kE7jYXLJE4gaaNC6Ups6VC9mj4x5-WjxfVjzO7dGHmQMO1KR9Z7lrwI8YjB051WXul1-UzSFYyaz77FiqItqAGPexGax05E-AZAyNecuRT4HZA8H41KnBQ6gRqKv2eOB_U-8ng_EfsLrvhMn1zs">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">ENARA</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">© 2024 ENARA. All rights reserved.</p>
+</div>
+<div class="md:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col gap-3">
+<span class="font-label-technical text-label-technical text-on-surface font-semibold uppercase tracking-wider mb-2">Product</span>
+<a class="font-body-md text-body-md text-primary font-bold cursor-pointer hover:underline transition-all" href="#">Platform</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary cursor-pointer hover:underline transition-all" href="#">How It Works</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-technical text-label-technical text-on-surface font-semibold uppercase tracking-wider mb-2">Solutions</span>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary cursor-pointer hover:underline transition-all" href="#">For Institutions</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary cursor-pointer hover:underline transition-all" href="#">Governance</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-technical text-label-technical text-on-surface font-semibold uppercase tracking-wider mb-2">Company</span>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary cursor-pointer hover:underline transition-all" href="#">About</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-technical text-label-technical text-on-surface font-semibold uppercase tracking-wider mb-2">Legal</span>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary cursor-pointer hover:underline transition-all" href="#">Terms</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary cursor-pointer hover:underline transition-all" href="#">Privacy</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

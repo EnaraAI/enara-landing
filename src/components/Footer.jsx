@@ -1,0 +1,70 @@
+import { Facebook, Linkedin } from "lucide-react";
+import Container from "./ui/Container.jsx";
+import { footer } from "../data/content.js";
+import logoMark from "../assets/enara-logo-mark-white.png";
+
+export default function Footer() {
+  return (
+    <footer className="bg-ink py-16 text-white/70">
+      <Container>
+        <h2 className="sr-only">Contact ENARA</h2>
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          {footer.contacts.map((item) => (
+            <div key={item.label} className="min-w-0">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white/40">
+                {item.label}
+              </h3>
+              <a
+                href={item.href}
+                className="mt-3 inline-block break-words text-sm font-semibold text-white hover:text-skyfield"
+              >
+                {item.detail}
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
+          <div className="flex items-center gap-3">
+            <img
+              src={logoMark}
+              alt="ENARA"
+              className="h-7 w-auto"
+              width={80}
+              height={28}
+              loading="lazy"
+            />
+            <span className="text-sm text-white/50">
+              © {new Date().getFullYear()} ENARA. All rights reserved.
+            </span>
+          </div>
+
+          <div className="flex items-center gap-6">
+            {footer.legalLinks.map((link) => (
+              <a key={link} href="#" className="text-sm text-white/50 hover:text-white">
+                {link}
+              </a>
+            ))}
+            <div className="flex items-center gap-3">
+              {footer.social.map((s) => {
+                const Icon = s.label === "Facebook" ? Facebook : Linkedin;
+                return (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`ENARA on ${s.label}`}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/60 hover:border-white hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </footer>
+  );
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ENARA - Institution-Grade Learning Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#00458e",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#aac7ff",
+                      "background": "#f9f9f9",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f1f1f1",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-surface": "#1b1b1b",
+                      "tertiary-fixed": "#ffe16d",
+                      "error": "#ba1a1a",
+                      "primary": "#003d7f",
+                      "secondary-fixed-dim": "#aec6ff",
+                      "surface-bright": "#f9f9f9",
+                      "tertiary-container": "#c8a900",
+                      "on-secondary-container": "#002a62",
+                      "surface-container-high": "#e8e8e8",
+                      "tertiary": "#705d00",
+                      "on-secondary": "#ffffff",
+                      "surface": "#f9f9f9",
+                      "secondary-container": "#5391ff",
+                      "inverse-primary": "#aac7ff",
+                      "primary-fixed": "#d7e3ff",
+                      "outline-variant": "#c2c6d4",
+                      "surface-container": "#eeeeee",
+                      "surface-dim": "#dadada",
+                      "primary-container": "#0054aa",
+                      "on-primary-container": "#b2ccff",
+                      "on-primary-fixed": "#001b3e",
+                      "on-background": "#1b1b1b",
+                      "on-surface-variant": "#424752",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface-container-low": "#f3f3f3",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e2e2e2",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#001a42",
+                      "on-tertiary-fixed-variant": "#544600",
+                      "inverse-surface": "#303030",
+                      "outline": "#727783",
+                      "on-tertiary-fixed": "#221b00",
+                      "tertiary-fixed-dim": "#e8c404",
+                      "secondary": "#005ac3",
+                      "surface-tint": "#175db3",
+                      "on-tertiary-container": "#4b3e00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-gap-mobile": "64px",
+                      "grid-gutter": "24px",
+                      "container-max": "1280px",
+                      "section-gap-desktop": "120px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "arabic-headline": [
+                              "Cairo"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "arabic-body": [
+                              "Cairo"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-technical": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "arabic-headline": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "arabic-body": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-technical": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+        }
+        .avatar-glow {
+            background: radial-gradient(circle at center, #D4E7FB 0%, rgba(255,255,255,0) 70%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-arabic-body min-h-screen flex flex-col antialiased selection:bg-tertiary-fixed selection:text-on-surface">
+<!-- Top Navigation (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 h-20 backdrop-blur-xl bg-white/70 dark:bg-surface/70 border-b border-black/10 dark:border-white/10 shadow-sm transition-all">
+<div class="flex items-center justify-between px-8 max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-8">
+<!-- Brand Logo -->
+<a aria-label="ENARA Home" class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary flex items-center gap-2" href="#">
+<svg aria-hidden="true" fill="none" height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 0C16 8.83656 8.83656 16 0 16C8.83656 16 16 23.1634 16 32C16 23.1634 23.1634 16 32 16C23.1634 16 16 8.83656 16 0Z" fill="currentColor"></path>
+</svg>
+<span>إنارة</span>
+</a>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-6 h-full">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center font-arabic-body text-arabic-body relative group" href="#">
+                        المنصة
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-right"></span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center font-arabic-body text-arabic-body relative group" href="#">
+                        كيف تعمل
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-right"></span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center font-arabic-body text-arabic-body relative group" href="#">
+                        للمؤسسات
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-right"></span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center font-arabic-body text-arabic-body relative group" href="#">
+                        الحوكمة
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-right"></span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center font-arabic-body text-arabic-body relative group" href="#">
+                        عن إنارة
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-right"></span>
+</a>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button aria-label="تغيير اللغة" class="hidden md:flex items-center justify-center p-2 text-on-surface-variant hover:bg-surface-container-low/50 hover:text-primary rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">language</span>
+</button>
+<button class="hidden md:block px-4 py-2 text-primary font-arabic-body text-arabic-body font-semibold hover:bg-surface-container-low/50 rounded-full transition-colors border border-transparent hover:border-primary/20">
+                    اسأل إنارة
+                </button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container font-arabic-body text-arabic-body font-bold rounded-full hover:bg-primary hover:text-white transition-all active:scale-95 shadow-sm">
+                    اطلب عرضاً تجريبياً
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-20 relative overflow-hidden">
+<!-- Architectural Grid Background -->
+<div class="absolute inset-0 grid-bg opacity-40 z-0 pointer-events-none"></div>
+<section class="relative z-10 max-w-container-max mx-auto px-4 md:px-8 pt-section-gap-mobile md:pt-section-gap-desktop pb-section-gap-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-grid-gutter items-center min-h-[600px]">
+<!-- Hero Content (Right aligned for RTL) -->
+<div class="md:col-span-6 md:col-start-7 flex flex-col items-start gap-8">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-container border border-black/10 rounded-full text-label-technical font-label-technical text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span>
+<span class="font-arabic-body text-sm font-semibold tracking-wider">الإصدار المؤسسي</span>
+</div>
+<h1 class="font-arabic-headline text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
+                        بنك تعليمي مؤسسي.<br>
+<span class="text-primary-container">متاح لكل متعلم.</span>
+</h1>
+<p class="font-arabic-body text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        إنارة تحول مناهج مؤسستك ومنطق التدريس والمعايير الأكاديمية إلى معلم شخصي ذكي خاضع للحوكمة - متاح لكل متعلم على مدار الساعة طوال أيام الأسبوع.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mt-4">
+<button class="px-8 py-4 bg-primary-container text-on-primary-container font-arabic-body text-lg font-bold rounded-xl hover:bg-primary hover:text-white transition-all shadow-[0_8px_16px_rgba(0,84,170,0.1)] active:scale-95 flex items-center justify-center gap-2 group">
+                            اطلب عرضاً تجريبياً
+                            <span class="material-symbols-outlined transform group-hover:-translate-x-1 transition-transform rtl:rotate-180" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-surface-container-lowest text-on-surface font-arabic-body text-lg font-semibold rounded-xl border border-black/10 hover:border-primary-container hover:text-primary-container transition-all active:scale-95 flex items-center justify-center gap-2">
+                            استكشف المنصة
+                        </button>
+</div>
+<!-- Trust Signals -->
+<div class="mt-8 pt-8 border-t border-black/5 w-full">
+<p class="font-arabic-body text-sm text-on-surface-variant mb-4 font-semibold">موثوق به من قبل المؤسسات الرائدة</p>
+<div class="flex items-center gap-6 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<!-- Placeholder Logos using UI styling -->
+<div class="h-8 w-24 bg-surface-container rounded flex items-center justify-center font-label-technical text-xs text-outline">LOGO 1</div>
+<div class="h-8 w-24 bg-surface-container rounded flex items-center justify-center font-label-technical text-xs text-outline">LOGO 2</div>
+<div class="h-8 w-24 bg-surface-container rounded flex items-center justify-center font-label-technical text-xs text-outline">LOGO 3</div>
+</div>
+</div>
+</div>
+<!-- Interactive AI Avatar Hero Element (Left aligned for RTL) -->
+<div class="md:col-span-6 md:col-start-1 relative h-[500px] md:h-[700px] flex items-center justify-center mt-12 md:mt-0">
+<!-- Background Glow Signifying Intelligence Activity -->
+<div class="absolute inset-0 avatar-glow rounded-full scale-110 opacity-70 animate-pulse mix-blend-multiply dark:mix-blend-screen"></div>
+<!-- "The Aperture" Frame Motif -->
+<div class="relative w-full max-w-[480px] aspect-square rounded-3xl bg-surface-container-lowest border border-black/10 shadow-[0_20px_40px_rgba(0,84,170,0.05)] overflow-hidden flex flex-col group">
+<!-- Top Bar of Avatar Panel -->
+<div class="h-12 border-b border-black/10 bg-surface-bright flex items-center px-4 justify-between shrink-0">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-error/80"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary-fixed/80"></div>
+<div class="w-3 h-3 rounded-full bg-primary-container/80"></div>
+</div>
+<div class="font-arabic-body text-sm font-semibold text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">mic</span>
+                                تحدث مع إنارة
+                            </div>
+</div>
+<!-- Main Avatar Area -->
+<div class="flex-grow relative bg-white flex items-center justify-center p-8 overflow-hidden">
+<!-- Abstract Aperture Mask for Avatar -->
+<svg class="absolute inset-0 w-full h-full text-primary-fixed-dim/20" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path d="M50 0 C50 50, 0 50, 0 50 C0 50, 50 50, 50 100 C50 100, 50 50, 100 50 C100 50, 50 50, 50 0 Z" fill="currentColor"></path>
+</svg>
+<!-- Placeholder for Animated AI Avatar -->
+<div class="relative z-10 w-48 h-48 rounded-full border-4 border-white shadow-xl bg-gradient-to-br from-primary-container to-secondary flex items-center justify-center group-hover:scale-105 transition-transform duration-700 ease-out"><img alt="AI Avatar" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGODvFF23f1ALFoRNaiULkjwhjTTFHAnRxv4WtcMGCLFdjhDkLkazUYfdP4My0A5Cg2cRh7IDkbkCbdTMBp7naxBChJSOLLMlVuSLRX6HM6b3Wn4Vyy95XWx7wRC6J9d9tVPrcWfAEpDMxMMGpDi1lfykrW2wAeo2W9xJO4IBtxiGxGPuKubuVBW43Nuir16Va6GIwBKWkLyDwx5jywMIl2GetNBEzAqMtur0S36965j0NrCTxng2heNxgO6o_WgJlDRI"></div>
+<!-- Floating "Thinking" bubbles -->
+<div class="absolute top-1/4 right-1/4 w-4 h-4 bg-tertiary-fixed rounded-full shadow-sm animate-bounce" style="animation-delay: 0.1s;"></div>
+<div class="absolute bottom-1/3 left-1/4 w-3 h-3 bg-secondary-container rounded-full shadow-sm animate-bounce" style="animation-delay: 0.3s;"></div>
+<div class="absolute top-1/2 right-1/8 w-2 h-2 bg-primary rounded-full shadow-sm animate-bounce" style="animation-delay: 0.5s;"></div>
+</div>
+<!-- Interaction Prompt -->
+<div class="h-16 bg-surface border-t border-black/5 flex items-center justify-center shrink-0">
+<p class="font-arabic-body text-sm text-outline animate-pulse">جاري الاستماع لأسئلتك...</p>
+</div>
+</div>
+<!-- Decorative Structural Elements (Glass on Grid logic) -->
+<div class="absolute -right-8 bottom-12 w-48 h-32 bg-white/60 backdrop-blur-md border border-black/10 rounded-xl shadow-sm p-4 hidden md:flex flex-col gap-2 z-20">
+<div class="text-xs font-label-technical text-outline uppercase tracking-wider">Metrics</div>
+<div class="flex items-end gap-2 h-full pb-2">
+<div class="w-1/4 bg-primary-fixed rounded-t-sm h-1/3"></div>
+<div class="w-1/4 bg-secondary-fixed-dim rounded-t-sm h-2/3"></div>
+<div class="w-1/4 bg-primary-container rounded-t-sm h-full"></div>
+<div class="w-1/4 bg-tertiary-fixed rounded-t-sm h-1/2"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Features Teaser -->
+<section class="max-w-container-max mx-auto px-4 md:px-8 py-section-gap-mobile border-t border-black/10 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-black/5 shadow-sm hover:shadow-[0_10px_30px_rgba(0,84,170,0.08)] transition-all">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center mb-6 text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h3 class="font-arabic-headline text-xl text-on-surface mb-3">حوكمة صارمة</h3>
+<p class="font-arabic-body text-on-surface-variant leading-relaxed">
+                        تحكم كامل في المحتوى والمصادر. إنارة تضمن أن كل معلومة مقدمة تتوافق مع معايير مؤسستك.
+                    </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-black/5 shadow-sm hover:shadow-[0_10px_30px_rgba(0,84,170,0.08)] transition-all">
+<div class="w-12 h-12 bg-tertiary-fixed/30 rounded-xl flex items-center justify-center mb-6 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">model_training</span>
+</div>
+<h3 class="font-arabic-headline text-xl text-on-surface mb-3">تخصيص ذكي</h3>
+<p class="font-arabic-body text-on-surface-variant leading-relaxed">
+                        تتكيف المنصة مع مستوى كل متعلم، مقدمة مسارات تعلم مخصصة تزيد من كفاءة الاستيعاب.
+                    </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-black/5 shadow-sm hover:shadow-[0_10px_30px_rgba(0,84,170,0.08)] transition-all">
+<div class="w-12 h-12 bg-secondary-fixed rounded-xl flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">api</span>
+</div>
+<h3 class="font-arabic-headline text-xl text-on-surface mb-3">تكامل سلس</h3>
+<p class="font-arabic-body text-on-surface-variant leading-relaxed">
+                        بنية تحتية مرنة تتكامل بسهولة مع أنظمة إدارة التعلم (LMS) الموجودة في مؤسستك.
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim border-t border-black/10 mt-auto">
+<div class="max-w-container-max mx-auto px-8 py-section-gap-desktop grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+<div class="md:col-span-4 flex flex-col gap-6">
+<a aria-label="ENARA Home" class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary flex items-center gap-2" href="#">
+<svg aria-hidden="true" fill="none" height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 0C16 8.83656 8.83656 16 0 16C8.83656 16 16 23.1634 16 32C16 23.1634 23.1634 16 32 16C23.1634 16 16 8.83656 16 0Z" fill="currentColor"></path>
+</svg>
+<span>إنارة</span>
+</a>
+<p class="font-arabic-body text-body-md text-on-surface-variant max-w-xs">
+                    بناء مستقبل التعليم المؤسسي من خلال الذكاء الاصطناعي الموثوق.
+                </p>
+<p class="font-arabic-body text-body-md text-primary font-bold mt-auto">
+                    © 2024 ENARA. All rights reserved.
+                </p>
+</div>
+<div class="md:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col gap-4">
+<h4 class="font-arabic-body font-semibold text-on-surface">الروابط</h4>
+<a class="font-arabic-body text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">المنصة</a>
+<a class="font-arabic-body text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">كيف تعمل</a>
+<a class="font-arabic-body text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">للمؤسسات</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-arabic-body font-semibold text-on-surface">المزيد</h4>
+<a class="font-arabic-body text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">الحوكمة</a>
+<a class="font-arabic-body text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">عن إنارة</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-arabic-body font-semibold text-on-surface">قانوني</h4>
+<a class="font-arabic-body text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">الشروط</a>
+<a class="font-arabic-body text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">الخصوصية</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

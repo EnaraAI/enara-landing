@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ENARA - The AI Educator for Financial Literacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#00458e",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#aac7ff",
+                      "background": "#f9f9f9",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f1f1f1",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-surface": "#1b1b1b",
+                      "tertiary-fixed": "#ffe16d",
+                      "error": "#ba1a1a",
+                      "primary": "#003d7f",
+                      "secondary-fixed-dim": "#aec6ff",
+                      "surface-bright": "#f9f9f9",
+                      "tertiary-container": "#c8a900",
+                      "on-secondary-container": "#002a62",
+                      "surface-container-high": "#e8e8e8",
+                      "tertiary": "#705d00",
+                      "on-secondary": "#ffffff",
+                      "surface": "#f9f9f9",
+                      "secondary-container": "#5391ff",
+                      "inverse-primary": "#aac7ff",
+                      "primary-fixed": "#d7e3ff",
+                      "outline-variant": "#c2c6d4",
+                      "surface-container": "#eeeeee",
+                      "surface-dim": "#dadada",
+                      "primary-container": "#0054aa",
+                      "on-primary-container": "#b2ccff",
+                      "on-primary-fixed": "#001b3e",
+                      "on-background": "#1b1b1b",
+                      "on-surface-variant": "#424752",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface-container-low": "#f3f3f3",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e2e2e2",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#001a42",
+                      "on-tertiary-fixed-variant": "#544600",
+                      "inverse-surface": "#303030",
+                      "outline": "#727783",
+                      "on-tertiary-fixed": "#221b00",
+                      "tertiary-fixed-dim": "#e8c404",
+                      "secondary": "#005ac3",
+                      "surface-tint": "#175db3",
+                      "on-tertiary-container": "#4b3e00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-gap-mobile": "64px",
+                      "grid-gutter": "24px",
+                      "container-max": "1280px",
+                      "section-gap-desktop": "120px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "arabic-headline": [
+                              "Cairo"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "arabic-body": [
+                              "Cairo"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-technical": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "arabic-headline": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "arabic-body": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-technical": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pt-20">
+<!-- Top Navigation (Mobile Version) -->
+<nav aria-label="Main Navigation" class="fixed top-0 w-full z-50 h-20 bg-white/70 backdrop-blur-xl border-b border-black/10 shadow-sm flex items-center justify-between px-4">
+<div class="flex items-center gap-2">
+<!-- Simplified Logo for Mobile -->
+<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDJMMTIgMTIgMiAxMnoiLz48cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNyIgZD0iTTEyIDJMMTIgMTIgMjIgMTJ6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjUiIGQ9Ik0xMiAyMkwxMiAxMiAyMiAxMnoiLz48cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOSIgZD0iTTEyIDIyTDEyIDEyIDIgMTJ6Ii8+PC9zdmc+')] bg-contain bg-no-repeat bg-center"></div>
+</div>
+<span class="font-headline-md text-headline-md text-primary font-bold">ENARA</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant p-2 rounded-lg hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button aria-label="Open Menu" class="text-on-surface-variant p-2 rounded-lg hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<main class="w-full flex flex-col items-center">
+<!-- Mobile Hero Section -->
+<section class="w-full px-4 pt-12 pb-8 flex flex-col items-center text-center gap-6">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary font-bold tracking-tight">
+                Master Your Financial Future with AI
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">
+                Enara provides personalized, localized financial education to empower institutions and individuals across the region.
+            </p>
+</section>
+<!-- Talk to ENARA Card (Mobile Full Width) -->
+<section class="w-full px-4 pb-section-gap-mobile">
+<div class="w-full bg-white border border-black/10 rounded-xl shadow-[0_20px_40px_-15px_rgba(0,84,170,0.05)] overflow-hidden relative">
+<!-- Grid background subtle pattern -->
+<div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="p-6 flex flex-col items-center gap-8 relative z-10">
+<!-- Avatar Area -->
+<div class="relative w-48 h-48 flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-fixed-dim to-white rounded-full opacity-50 blur-xl animate-pulse"></div>
+<div class="w-32 h-32 bg-primary rounded-full overflow-hidden relative border-4 border-white shadow-lg">
+<img alt="A professional digital avatar of a financial advisor" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-IqbZZZXVJJrN5gQQWxd_BBNd2rYEqG2chNk5Xn8UmSVjM3_JUrH3ZrcCZIKo1qwm0ikwby7tOLovEhHMwdyjavAxSTPGzKEv81G0jUro95rCkq_UwM59PhEDaiPUblvkX7AIcDGDhD9EEX-iVwsoap_56eBRC3vlxiTUI0d42RpnLcesKRIUtbBswIqiUIRTrTOy6DeKDRIRvstPykTW2R7bX7t2VP4cNw8ucIcICxXSZ2dG-06WsilS-i3fcHL8Em8">
+</div>
+</div>
+<!-- Conversation Prompt -->
+<div class="w-full bg-surface-container-low rounded-lg p-4 border border-black/5 text-center">
+<p class="font-body-md text-body-md text-on-surface">"Hello! I am Enara. What financial concept would you like to explore today?"</p>
+</div>
+<!-- Microphone Button -->
+<button class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="mic" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<div class="w-full h-[1px] bg-black/10 my-2"></div>
+<!-- Text Input Fallback -->
+<div class="w-full flex items-center gap-2">
+<input class="flex-1 bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all outline-none" placeholder="Type your question..." type="text">
+<button class="p-3 bg-surface border border-outline-variant rounded-lg text-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid (Mobile Stacked) -->
+<section class="w-full px-4 pb-section-gap-mobile flex flex-col gap-4">
+<div class="bg-white border border-black/10 rounded-xl p-6 shadow-sm">
+<div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="school" data-weight="fill" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 text-xl">Localized Curriculum</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Education tailored to regional financial regulations and cultural contexts.</p>
+</div>
+<div class="bg-white border border-black/10 rounded-xl p-6 shadow-sm">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center text-tertiary mb-4">
+<span class="material-symbols-outlined" data-icon="monitoring" data-weight="fill" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 text-xl">Institutional Analytics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Track literacy improvements and engagement metrics across your organization.</p>
+</div>
+<div class="bg-primary text-white rounded-xl p-6 shadow-sm relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-9xl" data-icon="security">security</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-2 text-xl">Enterprise Grade Security</h3>
+<p class="font-body-md text-body-md opacity-90 mb-6">Built for financial institutions with strict data sovereignty requirements.</p>
+<button class="bg-white text-primary px-4 py-2 rounded-lg font-body-md text-body-md font-semibold hover:bg-surface-container-low transition-colors w-full">Learn More</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Footer -->
+<footer class="w-full bg-surface-container-lowest py-8 border-t border-black/10 px-4 flex flex-col items-center gap-6">
+<span class="font-headline-md text-headline-md font-bold text-primary">ENARA</span>
+<div class="flex flex-wrap justify-center gap-4 font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-primary transition-all" href="#">Platform</a>
+<a class="hover:text-primary transition-all" href="#">How It Works</a>
+<a class="hover:text-primary transition-all" href="#">Terms</a>
+<a class="hover:text-primary transition-all" href="#">Privacy</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm text-center">© 2024 ENARA. All rights reserved.</p>
+</footer>
+<!-- Sticky Bottom CTA for Mobile -->
+<div class="fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur-md border-t border-black/10 z-50 flex gap-2">
+<button class="flex-1 bg-primary text-white rounded-lg py-3 font-body-md text-body-md font-semibold shadow-lg hover:bg-primary/90 transition-colors">
+            Ask ENARA
+        </button>
+<button class="bg-surface-container-high text-primary rounded-lg px-4 py-3 font-body-md text-body-md font-semibold shadow-sm border border-black/10 hover:bg-surface-container transition-colors">
+            Demo
+        </button>
+</div>
+<!-- Spacing for sticky footer -->
+<div class="h-20 w-full"></div>
+</body></html>

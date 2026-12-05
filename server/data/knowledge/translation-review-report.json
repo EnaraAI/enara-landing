@@ -1,0 +1,1013 @@
+{
+  "generatedAt": "2026-10-09T13:41:21.325Z",
+  "sourceValidation": {
+    "recordCount": 200,
+    "countMatchesExpected": true,
+    "isClean": true,
+    "issues": []
+  },
+  "translationAutomatedIssues": [],
+  "recordsPendingTranslation": [],
+  "recordsRequiringHumanReview": [
+    {
+      "knowledgeId": "enara-q001",
+      "questionNumber": 1,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q002",
+      "questionNumber": 2,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q003",
+      "questionNumber": 3,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q004",
+      "questionNumber": 4,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q005",
+      "questionNumber": 5,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q006",
+      "questionNumber": 6,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q007",
+      "questionNumber": 7,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q008",
+      "questionNumber": 8,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q009",
+      "questionNumber": 9,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q010",
+      "questionNumber": 10,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q011",
+      "questionNumber": 11,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q012",
+      "questionNumber": 12,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q013",
+      "questionNumber": 13,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q014",
+      "questionNumber": 14,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q015",
+      "questionNumber": 15,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q016",
+      "questionNumber": 16,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q017",
+      "questionNumber": 17,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q018",
+      "questionNumber": 18,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q019",
+      "questionNumber": 19,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q020",
+      "questionNumber": 20,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q021",
+      "questionNumber": 21,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q022",
+      "questionNumber": 22,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q023",
+      "questionNumber": 23,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q024",
+      "questionNumber": 24,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q025",
+      "questionNumber": 25,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q026",
+      "questionNumber": 26,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q027",
+      "questionNumber": 27,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q028",
+      "questionNumber": 28,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q029",
+      "questionNumber": 29,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q030",
+      "questionNumber": 30,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q031",
+      "questionNumber": 31,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q032",
+      "questionNumber": 32,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q033",
+      "questionNumber": 33,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q034",
+      "questionNumber": 34,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q035",
+      "questionNumber": 35,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q036",
+      "questionNumber": 36,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q037",
+      "questionNumber": 37,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q038",
+      "questionNumber": 38,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q039",
+      "questionNumber": 39,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q040",
+      "questionNumber": 40,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q041",
+      "questionNumber": 41,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q042",
+      "questionNumber": 42,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q043",
+      "questionNumber": 43,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q044",
+      "questionNumber": 44,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q045",
+      "questionNumber": 45,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q046",
+      "questionNumber": 46,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q047",
+      "questionNumber": 47,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q048",
+      "questionNumber": 48,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q049",
+      "questionNumber": 49,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q050",
+      "questionNumber": 50,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q051",
+      "questionNumber": 51,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q052",
+      "questionNumber": 52,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q053",
+      "questionNumber": 53,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q054",
+      "questionNumber": 54,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q055",
+      "questionNumber": 55,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q056",
+      "questionNumber": 56,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q057",
+      "questionNumber": 57,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q058",
+      "questionNumber": 58,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q059",
+      "questionNumber": 59,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q060",
+      "questionNumber": 60,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q061",
+      "questionNumber": 61,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q062",
+      "questionNumber": 62,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q063",
+      "questionNumber": 63,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q064",
+      "questionNumber": 64,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q065",
+      "questionNumber": 65,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q066",
+      "questionNumber": 66,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q067",
+      "questionNumber": 67,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q068",
+      "questionNumber": 68,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q069",
+      "questionNumber": 69,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q070",
+      "questionNumber": 70,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q071",
+      "questionNumber": 71,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q072",
+      "questionNumber": 72,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q073",
+      "questionNumber": 73,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q074",
+      "questionNumber": 74,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q075",
+      "questionNumber": 75,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q076",
+      "questionNumber": 76,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q077",
+      "questionNumber": 77,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q078",
+      "questionNumber": 78,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q079",
+      "questionNumber": 79,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q080",
+      "questionNumber": 80,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q081",
+      "questionNumber": 81,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q082",
+      "questionNumber": 82,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q083",
+      "questionNumber": 83,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q084",
+      "questionNumber": 84,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q085",
+      "questionNumber": 85,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q086",
+      "questionNumber": 86,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q087",
+      "questionNumber": 87,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q088",
+      "questionNumber": 88,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q089",
+      "questionNumber": 89,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q090",
+      "questionNumber": 90,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q091",
+      "questionNumber": 91,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q092",
+      "questionNumber": 92,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q093",
+      "questionNumber": 93,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q094",
+      "questionNumber": 94,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q095",
+      "questionNumber": 95,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q096",
+      "questionNumber": 96,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q097",
+      "questionNumber": 97,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q098",
+      "questionNumber": 98,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q099",
+      "questionNumber": 99,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q100",
+      "questionNumber": 100,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q101",
+      "questionNumber": 101,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q102",
+      "questionNumber": 102,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q103",
+      "questionNumber": 103,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q104",
+      "questionNumber": 104,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q105",
+      "questionNumber": 105,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q106",
+      "questionNumber": 106,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q107",
+      "questionNumber": 107,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q108",
+      "questionNumber": 108,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q109",
+      "questionNumber": 109,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q110",
+      "questionNumber": 110,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q111",
+      "questionNumber": 111,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q112",
+      "questionNumber": 112,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q113",
+      "questionNumber": 113,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q114",
+      "questionNumber": 114,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q115",
+      "questionNumber": 115,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q116",
+      "questionNumber": 116,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q117",
+      "questionNumber": 117,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q118",
+      "questionNumber": 118,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q119",
+      "questionNumber": 119,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q120",
+      "questionNumber": 120,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q121",
+      "questionNumber": 121,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q122",
+      "questionNumber": 122,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q123",
+      "questionNumber": 123,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q124",
+      "questionNumber": 124,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q125",
+      "questionNumber": 125,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q126",
+      "questionNumber": 126,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q127",
+      "questionNumber": 127,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q128",
+      "questionNumber": 128,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q129",
+      "questionNumber": 129,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q130",
+      "questionNumber": 130,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q131",
+      "questionNumber": 131,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q132",
+      "questionNumber": 132,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q133",
+      "questionNumber": 133,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q134",
+      "questionNumber": 134,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q135",
+      "questionNumber": 135,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q136",
+      "questionNumber": 136,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q137",
+      "questionNumber": 137,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q138",
+      "questionNumber": 138,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q139",
+      "questionNumber": 139,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q140",
+      "questionNumber": 140,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q141",
+      "questionNumber": 141,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q142",
+      "questionNumber": 142,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q143",
+      "questionNumber": 143,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q144",
+      "questionNumber": 144,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q145",
+      "questionNumber": 145,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q146",
+      "questionNumber": 146,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q147",
+      "questionNumber": 147,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q148",
+      "questionNumber": 148,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q149",
+      "questionNumber": 149,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q150",
+      "questionNumber": 150,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q151",
+      "questionNumber": 151,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q152",
+      "questionNumber": 152,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q153",
+      "questionNumber": 153,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q154",
+      "questionNumber": 154,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q155",
+      "questionNumber": 155,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q156",
+      "questionNumber": 156,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q157",
+      "questionNumber": 157,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q158",
+      "questionNumber": 158,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q159",
+      "questionNumber": 159,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q160",
+      "questionNumber": 160,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q161",
+      "questionNumber": 161,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q162",
+      "questionNumber": 162,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q163",
+      "questionNumber": 163,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q164",
+      "questionNumber": 164,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q165",
+      "questionNumber": 165,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q166",
+      "questionNumber": 166,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q167",
+      "questionNumber": 167,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q168",
+      "questionNumber": 168,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q169",
+      "questionNumber": 169,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q170",
+      "questionNumber": 170,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q171",
+      "questionNumber": 171,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q172",
+      "questionNumber": 172,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q173",
+      "questionNumber": 173,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q174",
+      "questionNumber": 174,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q175",
+      "questionNumber": 175,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q176",
+      "questionNumber": 176,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q177",
+      "questionNumber": 177,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q178",
+      "questionNumber": 178,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q179",
+      "questionNumber": 179,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q180",
+      "questionNumber": 180,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q181",
+      "questionNumber": 181,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q182",
+      "questionNumber": 182,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q183",
+      "questionNumber": 183,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q184",
+      "questionNumber": 184,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q185",
+      "questionNumber": 185,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q186",
+      "questionNumber": 186,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q187",
+      "questionNumber": 187,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q188",
+      "questionNumber": 188,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q189",
+      "questionNumber": 189,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q190",
+      "questionNumber": 190,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q191",
+      "questionNumber": 191,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q192",
+      "questionNumber": 192,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q193",
+      "questionNumber": 193,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q194",
+      "questionNumber": 194,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q195",
+      "questionNumber": 195,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q196",
+      "questionNumber": 196,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q197",
+      "questionNumber": 197,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q198",
+      "questionNumber": 198,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q199",
+      "questionNumber": 199,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    },
+    {
+      "knowledgeId": "enara-q200",
+      "questionNumber": 200,
+      "reason": "draft translation not yet reviewed by a native Egyptian Arabic speaker"
+    }
+  ]
+}

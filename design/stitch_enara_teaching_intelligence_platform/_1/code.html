@@ -1,0 +1,206 @@
+<!DOCTYPE html><html class="scroll-smooth" dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Enara | إنارة - بنك تعليمي مؤسسي</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0054AA",
+              accent: "#F0CB15",
+              "background-light": "#F8FAFC",
+              "background-dark": "#0A0A0A",
+              "card-light": "#FFFFFF",
+              "card-dark": "#161616",
+              "brand-blue-light": "#D4E7FB",
+              "brand-blue-mid": "#216BD8",
+            },
+            fontFamily: {
+              display: ["Cairo", "sans-serif"],
+              sans: ["Cairo", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.75rem",
+              'xl': '1.5rem',
+              '2xl': '2.5rem',
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 10% 20%, rgba(0, 84, 170, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(240, 203, 21, 0.03) 0%, transparent 50%);
+        }
+        .dark .hero-gradient {
+            background: radial-gradient(circle at 10% 20%, rgba(0, 84, 170, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(240, 203, 21, 0.05) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 glass-effect border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Enara Logo" class="h-10 w-auto brightness-0 dark:brightness-100 dark:invert-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeGVDq907_YFYAYavmHT4qFumJOKpWMyLTK0PUFBYzd1c2inu-Aalo-j_pJIgLnk_Sbst4qzKm32FTnPHF0XSAtnx8SHXHleHKfsjsbLWV2l4VvYXI3W37PXBYWVLgVypdqOmTJnRLkA46x2Wzy8g8nd3Z_2dviG8apzzdPn46tzMMiLXuYus7f25oWbrl2HvZmzzj3RjfkRMytomfUhMqm-3nDDayCgNxIZ7lvZfwm9Oc4bAz7ZC1Zw">
+<div class="flex flex-col leading-none">
+<span class="text-xl font-bold tracking-tight text-primary dark:text-white">Enara</span>
+<span class="text-sm font-semibold text-slate-500 dark:text-slate-400">إنارة</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-10 font-semibold text-slate-600 dark:text-slate-300">
+<a class="hover:text-primary transition-colors" href="#">الرئيسية</a>
+<a class="hover:text-primary transition-colors" href="#">المميزات</a>
+<a class="hover:text-primary transition-colors" href="#">عن المؤسسة</a>
+<a class="hover:text-primary transition-colors" href="#">تواصل معنا</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons text-xl dark:hidden">dark_mode</span>
+<span class="material-icons text-xl hidden dark:block">light_mode</span>
+</button>
+<a class="bg-primary hover:bg-brand-blue-mid text-white px-6 py-2.5 rounded-full font-bold transition-all shadow-lg shadow-primary/20" href="#">
+                    تسجيل الدخول
+                </a>
+</div>
+</div>
+</nav>
+<main class="relative min-h-screen pt-32 pb-20 overflow-hidden hero-gradient">
+<div class="absolute top-40 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-20 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+<div class="order-1 lg:order-1 text-right space-y-8">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-blue-light/30 dark:bg-primary/20 border border-primary/20 text-primary dark:text-brand-blue-light font-bold text-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    الجيل القادم من التعليم الذكي
+                </div>
+<h1 class="text-5xl lg:text-7xl font-extrabold leading-[1.2] tracking-tight">
+<span class="text-slate-900 dark:text-white">بنك تعليمي مؤسسي.</span><br>
+<span class="text-primary">متاح لكل متعلم.</span>
+</h1>
+<p class="text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                    إنارة تحول مناهج مؤسستك ومنطق التدريس والمعايير الأكاديمية إلى معلم شخصي ذكي خاضع للحوكمة - متاح لكل متعلم على مدار الساعة طوال أيام الأسبوع.
+                </p>
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<button class="w-full sm:w-auto bg-primary hover:bg-brand-blue-mid text-white text-lg px-10 py-4 rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-xl shadow-primary/30 flex items-center justify-center gap-2">
+<span>اطلب عرضاً تجريبياً</span>
+<span class="material-icons rotate-180">arrow_forward</span>
+</button>
+<button class="w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-white text-lg px-10 py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                        إكتشف المزيد
+                    </button>
+</div>
+<div class="pt-8 flex items-center gap-6 border-t border-slate-200 dark:border-slate-800">
+<div class="flex -space-x-3 space-x-reverse">
+<img alt="User avatar" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhOMpn7xPsJAXOa2iV10B4vAShqF4SQh7u1TFnIavHM77wPiXY9AHHlwbdoMG1RyusiwLN7uCHehs0VLJCExCVYNbcNX46JGFaJauUkIkkTf4NhbU_pWq5HrgzRUGDL6FrYULG6H0-CWd6kYrQd0rlOw2cvAg6894eeVYv3qdWhPaLG4keUfLqmmQJArOxl3OGWu4Q8fU5vB8bDMtoDN8t2sHcCKOKFwvI9sSLRx0NeVdmZ7cL_4LKOQ">
+<img alt="User avatar" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6m5CEOVNcp1mPTCdPjJX3kLPC1LRYq4qgY8rBi2aHeGHfge-iXWe3NYo5KlTrhxhYQKw1428zKs2cC3w4TG-YdbhIVqJgr8F-onagLpOil0RvtV3Q15gRYh0X8-X9HZZ3tiHt3LN9aLDm7wSMEYJNQk7CZzSE_pP-71munZP3IYwYDMfhS4vAWoAzpwlvdFLJ5yi_Y8OLahYEw72V19neuap23DmvFVSxNsFw6_8fiUfVhDCqPq4DcQ">
+<img alt="User avatar" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfFkKFyjpXfYGi2-8nLDebgt3kuXTUIo04z2etXu07KXiGTORu6_PXngjRulGW19H-lTDwGZkGp93Y4gVHtt8fyuriT449s5xVI5mQQHiHXjQqy0lVagc6rp-d5kLqwZPjuVw239rMj9V4iM265PnklauJ_YcgCJqXoft_IUZqt74VG06DBfDsX1IVUFvrIs8jQNFH13NWcD8VAJUNJjHk2mWK8y7cyPLAwbRiFtekkM1RaUyoGB9dyQ">
+</div>
+<div class="text-sm">
+<span class="block font-bold text-slate-900 dark:text-white">أكثر من 500+ مؤسسة</span>
+<span class="text-slate-500 dark:text-slate-400 text-xs">تثق في تكنولوجيا إنارة التعليمية</span>
+</div>
+</div>
+</div>
+<div class="order-2 lg:order-2 flex justify-center lg:justify-start">
+<div class="relative w-full max-w-lg">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-accent/20 rounded-2xl blur-2xl -z-10"></div>
+<div class="bg-card-light dark:bg-card-dark rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<img alt="Enara Icon" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH2sp1_Jak9J5DQDyOZ_ZvINwMa9BpgZrFbYfPoq8-Ta-ExAordKsxKz3c-vk1J-JmjveZ9AQB6UnembuF6KTrb9s1fqXBHXLEzFUuYbcU_v3gQeUR1QSnzbOEWy9e4gSGyBIhsqUCBD8xbcuWXEKszOHU-P7OuonFOAzCItXxny1w2ZQwLV2gtCOUjOr25X-6ltQRO7ZRK3DEaWYOI0osgZj6SHc4FzZ-qGEai3YOG47bagAPSceoYA">
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">تحدث مع إنارة</h3>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] text-slate-500 font-bold">متصل الآن</span>
+</div>
+</div>
+</div>
+<button class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+<div class="p-6 h-[400px] overflow-y-auto space-y-6">
+<div class="flex flex-row-reverse items-end gap-3">
+<div class="bg-primary text-white p-4 rounded-2xl rounded-br-none text-sm leading-relaxed max-w-[80%] shadow-md">
+                                    كيف يمكنني تحسين استراتيجية التعلم الرقمي في مؤسستي؟
+                                </div>
+</div>
+<div class="flex items-end gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white text-[10px]">
+                                    E
+                                </div>
+<div class="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl rounded-bl-none text-sm leading-relaxed max-w-[85%] border border-slate-200 dark:border-slate-700">
+<p class="font-semibold text-primary dark:text-brand-blue-light mb-2">إنارة هنا للمساعدة!</p>
+                                    بناءً على معايير مؤسستك، أقترح البدء بتحويل المناهج التقليدية إلى وحدات تفاعلية ذكية. هل ترغب في رؤية نموذج لكيفية تحليلنا للمحتوى؟
+                                </div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-slate-300 dark:bg-slate-600 rounded-full animate-bounce"></div>
+<div class="w-2 h-2 bg-slate-300 dark:bg-slate-600 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+<div class="w-2 h-2 bg-slate-300 dark:bg-slate-600 rounded-full animate-bounce [animation-delay:0.4s]"></div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<div class="relative">
+<input class="w-full bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-xl px-5 py-3 pr-12 text-sm focus:ring-primary focus:border-primary transition-all" placeholder="اكتب سؤالك هنا..." type="text">
+<button class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-primary text-white rounded-lg flex items-center justify-center">
+<span class="material-icons text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-accent p-4 rounded-xl shadow-xl flex items-center gap-3 transform -rotate-3 border-4 border-white dark:border-slate-900">
+<div class="bg-white/20 p-2 rounded-lg">
+<span class="material-icons text-white">verified_user</span>
+</div>
+<div class="text-white">
+<p class="text-[10px] font-bold opacity-80 uppercase leading-none">تكنولوجيا</p>
+<p class="text-sm font-black leading-none">مؤمنة بالكامل</p>
+</div>
+</div>
+<div class="absolute -top-10 -left-6 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-xl flex items-center gap-3 transform rotate-6 border border-slate-100 dark:border-slate-700">
+<div class="text-primary">
+<span class="material-icons text-3xl">insights</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500">تحليلات دقيقة</p>
+<p class="text-sm font-black text-slate-900 dark:text-white">98% نسبة الدقة</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<section class="py-12 border-t border-slate-100 dark:border-slate-900 bg-white dark:bg-slate-950/50">
+<div class="max-w-7xl mx-auto px-6">
+<p class="text-center text-slate-400 dark:text-slate-600 font-bold mb-10 text-sm tracking-widest uppercase">الشركاء الاستراتيجيون</p>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="text-2xl font-black italic text-slate-400">INSTITUTION</div>
+<div class="text-2xl font-black italic text-slate-400">UNIVERSITY</div>
+<div class="text-2xl font-black italic text-slate-400">ACADEMY</div>
+<div class="text-2xl font-black italic text-slate-400">MINISTRY</div>
+<div class="text-2xl font-black italic text-slate-400">COLLEGE</div>
+</div>
+</div>
+</section>
+
+</body></html>
