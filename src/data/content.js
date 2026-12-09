@@ -48,7 +48,9 @@ export const tutorShowcase = {
   answer: "Let's draw it. Look at the two bars.",
   drawnLabel: "Drawn by the tutor as it explains",
   imageAlt: "The Enara tutor on a video call",
-  playLabel: "Talk to the live tutor",
+  playLabel: "Watch: meet the Enara tutor",
+  videoLabel: "Enara introduction video",
+  closeVideoLabel: "Close video",
 };
 
 export const pillars = [
