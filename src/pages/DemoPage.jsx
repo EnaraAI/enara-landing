@@ -212,7 +212,13 @@ export default function DemoPage() {
 
               <label className="flex items-start gap-3 text-[15px] text-ink sm:col-span-2">
                 <input type="checkbox" name="consent" required className="mt-1 accent-primary" />
-                Enara may contact me about this request.
+                <span>
+                  Enara may contact me about this request. See our{" "}
+                  <Link to="/privacy" className="font-semibold text-primary hover:text-primary-dark">
+                    Privacy Policy
+                  </Link>
+                  .
+                </span>
               </label>
 
               <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-6">

@@ -181,7 +181,10 @@ export const footer = {
     { label: "Facebook", href: "https://www.facebook.com/Enaraappofficial" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/enaraappofficial/" },
   ],
-  legalLinks: ["Terms", "Privacy"],
+  legalLinks: [
+    { label: "Terms", to: "/terms" },
+    { label: "Privacy", to: "/privacy" },
+  ],
   pageLinks: [
     { label: "How it evolves", to: "/how-it-works" },
     { label: "Live tutor", to: "/tutor" },

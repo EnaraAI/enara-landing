@@ -57,9 +57,9 @@ export default function Footer() {
 
           <div className="flex items-center gap-6">
             {footer.legalLinks.map((link) => (
-              <a key={link} href="#" className="text-sm text-white/50 hover:text-white">
-                {link}
-              </a>
+              <Link key={link.to} to={link.to} className="text-sm text-white/50 hover:text-white">
+                {link.label}
+              </Link>
             ))}
             <div className="flex items-center gap-3">
               {footer.social.map((s) => {
