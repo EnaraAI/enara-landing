@@ -1,23 +1,23 @@
-// Privacy Policy and Terms of Use. DRAFT: written from what the website and
-// platform actually do (enara-landing/server, enara-staging-alpha
-// PLATFORM_GUIDE.md), to be reviewed by a lawyer before publishing.
-// Anything written as [TO CONFIRM: …] is a fact only the Enara team can give;
-// the page highlights it so it cannot be missed.
+// Privacy Policy and Terms of Use, written from what the website and platform
+// actually do (enara-landing/server, enara-staging-alpha PLATFORM_GUIDE.md).
+// Service providers are described by what they do, never by name.
+// Anything written as [TO CONFIRM: …] is highlighted on the page, so a fact
+// still to be supplied can never pass for a finished one.
 
 export const legalPages = {
   "/privacy": {
     metaTitle: "Privacy Policy",
     description: "How Enara collects, uses and protects personal data on enara.app and in the Enara learning platform.",
     title: "Privacy Policy",
-    updated: "[TO CONFIRM: effective date]",
+    updated: "9 December 2026",
     intro:
       "This policy explains what personal data Enara collects, why, who we share it with and the choices you have. It covers the enara.app website, the tutor on the website, and the Enara learning platform that schools, learning centres and academies use.",
     sections: [
       {
         heading: "1. Who we are",
         paragraphs: [
-          "Enara (“Enara”, “we”, “us”) is [TO CONFIRM: registered company name], registered in [TO CONFIRM: country] at [TO CONFIRM: registered address].",
-          "For questions about this policy or your personal data, contact us at [TO CONFIRM: privacy contact email].",
+          "Enara (“Enara”, “we”, “us”) is Enara Learn LLC, a company registered in Egypt and based in Cairo.",
+          "For questions about this policy or your personal data, contact us at privacy@enara.app.",
         ],
       },
       {
@@ -57,9 +57,11 @@ export const legalPages = {
           "To give teachers and leaders insight: weekly summaries, at-risk flags, topic results and learning-event records for their own institution.",
           "To keep the service secure and working: authentication, rate limits, troubleshooting and preventing misuse.",
           "To support institutions and respond to requests.",
-          "To improve Enara. [TO CONFIRM: whether student or institution data is ever used to improve or train AI models, and on what basis. If it is not, state plainly: “We do not use student data to train AI models.”]",
         ],
-        paragraphs: ["We do not sell personal data, and we do not use it for advertising."],
+        paragraphs2: [
+          "We do not use student or institution data to train AI models.",
+          "We do not sell personal data, and we do not use it for advertising.",
+        ],
       },
       {
         heading: "6. AI and automated processing",
@@ -74,12 +76,12 @@ export const legalPages = {
           "We share personal data only as needed to provide the service. We share it with the institution that uses Enara, and with service providers that process it for us under contract.",
         ],
         list: [
-          "AI language models, to write tutor replies and summaries (Anthropic).",
-          "Speech recognition and speech synthesis, for voice conversations (ElevenLabs on the platform; Microsoft Azure Speech on the website).",
-          "Video avatars, for the face in live tutor calls (Anam).",
-          "File storage, for lesson files (Cloudflare R2).",
-          "Hosting and databases: [TO CONFIRM: current hosting and database providers].",
-          "Email delivery, when an institution turns on reminder emails (Resend).",
+          "AI language models, to write tutor replies and summaries.",
+          "Speech recognition and speech synthesis, for voice conversations.",
+          "Video avatars, for the face in live tutor calls.",
+          "File storage, for lesson files.",
+          "Hosting and databases, to run the service.",
+          "Email delivery, when an institution turns on reminder emails.",
         ],
         paragraphs2: [
           "We may also disclose personal data where the law requires it, to protect rights and safety, or as part of a merger or acquisition, subject to this policy.",
@@ -88,7 +90,7 @@ export const legalPages = {
       {
         heading: "8. International transfers",
         paragraphs: [
-          "Some of our service providers process data outside the country where you live. [TO CONFIRM: the countries or regions where data is stored and processed, and the safeguards used for transfers, as required by the data protection laws that apply, including Egypt's Personal Data Protection Law (Law No. 151 of 2020).]",
+          "Some of our service providers process data outside the country where you live. When personal data is transferred, we do so in line with the data protection laws that apply, including Egypt's Personal Data Protection Law (Law No. 151 of 2020).",
         ],
       },
       {
@@ -96,8 +98,8 @@ export const legalPages = {
         list: [
           "Website tutor conversation state: up to 30 minutes, in memory only.",
           "Records of AI requests: 180 days.",
-          "Platform data: for as long as the institution's agreement with us lasts. After that, [TO CONFIRM: how and within what period data is returned to the institution or deleted].",
-          "Demo request emails: [TO CONFIRM: retention period].",
+          "Platform data: for as long as the institution's agreement with us lasts. When it ends, we return the institution's data on request and delete it within 30 days.",
+          "Demo request emails: 12 months.",
         ],
       },
       {
@@ -135,14 +137,14 @@ export const legalPages = {
     metaTitle: "Terms of Use",
     description: "The terms for using the enara.app website and the Enara learning platform.",
     title: "Terms of Use",
-    updated: "[TO CONFIRM: effective date]",
+    updated: "9 December 2026",
     intro:
       "These terms apply when you use the enara.app website, the tutor on it, or the Enara learning platform. By using them, you agree to these terms. If your institution has a separate agreement with Enara, that agreement applies to its use of the platform, and it takes priority if it conflicts with these terms.",
     sections: [
       {
         heading: "1. Who we are",
         paragraphs: [
-          "Enara is provided by [TO CONFIRM: registered company name], registered in [TO CONFIRM: country] at [TO CONFIRM: registered address]. You can contact us at partnerships@enara.app.",
+          "Enara is provided by Enara Learn LLC, a company registered in Egypt and based in Cairo. You can contact us at partnerships@enara.app.",
         ],
       },
       {
@@ -206,25 +208,19 @@ export const legalPages = {
         ],
       },
       {
-        heading: "11. Disclaimers and liability",
-        paragraphs: [
-          "To the extent the law allows, the website is provided “as is”. [TO CONFIRM with counsel: the limitation of liability wording for website visitors. For institutions, liability is set by their agreement with Enara.] Nothing in these terms limits any liability that cannot be limited by law.",
-        ],
-      },
-      {
-        heading: "12. Ending use",
+        heading: "11. Ending use",
         paragraphs: [
           "You can stop using Enara at any time. Your institution's agreement decides what happens to platform data when its use ends; see our Privacy Policy.",
         ],
       },
       {
-        heading: "13. Governing law",
+        heading: "12. Governing law",
         paragraphs: [
-          "These terms are governed by the laws of [TO CONFIRM: governing law, e.g. the Arab Republic of Egypt]. Disputes will be resolved by [TO CONFIRM: courts or arbitration and their location].",
+          "These terms are governed by the laws of the Arab Republic of Egypt. The courts of Cairo have jurisdiction over any dispute arising from them.",
         ],
       },
       {
-        heading: "14. Changes to these terms",
+        heading: "13. Changes to these terms",
         paragraphs: [
           "We may update these terms. We will show the new effective date at the top, and tell institutions about significant changes before they take effect.",
         ],
