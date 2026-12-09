@@ -47,7 +47,9 @@ export const tutorShowcase = {
   answer: "لنرسمها. انظر إلى الشريطين.",
   drawnLabel: "رسمه المعلّم الذكي أثناء الشرح",
   imageAlt: "المعلّم الذكي من إنارة في مكالمة فيديو",
-  playLabel: "تحدّث مع المعلّم الذكي المباشر",
+  playLabel: "شاهد: تعرّف على معلّم إنارة",
+  videoLabel: "فيديو تعريفي بإنارة",
+  closeVideoLabel: "إغلاق الفيديو",
 };
 
 export const pillars = [

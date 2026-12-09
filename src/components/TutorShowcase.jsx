@@ -1,11 +1,65 @@
-import { Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Play, X } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import { useContent } from "../data/index.js";
-import avatarPhoto from "../assets/enara-avatar-tutor.jpg";
+import avatarPhoto from "../assets/enara-tutor-intro.jpg";
+import logoBadge from "../assets/enara-logo-badge-light.png";
 import FractionBars from "./visuals/FractionBars.jsx";
+
+const INTRO_VIDEO = "/media/enara-intro.mp4";
+const INTRO_POSTER = "/media/enara-intro-poster.jpg";
+
+function IntroVideoDialog({ onClose, label, closeLabel }) {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label={closeLabel}
+          className="absolute -top-12 end-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-float transition-transform hover:scale-105"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <video
+          src={INTRO_VIDEO}
+          poster={INTRO_POSTER}
+          controls
+          autoPlay
+          playsInline
+          preload="auto"
+          className="aspect-video w-full rounded-2xl bg-black shadow-float"
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function TutorShowcase() {
   const { tutorShowcase, ui, lang } = useContent();
+  const [videoOpen, setVideoOpen] = useState(false);
   return (
     <section aria-label={ui.showcaseAria} className="bg-white pb-24 sm:pb-32">
       <Container className="max-w-[1360px]">
@@ -37,13 +91,18 @@ export default function TutorShowcase() {
                   <span className="h-2 w-2 animate-pulseDot rounded-full bg-primary" aria-hidden="true" />
                   {ui.liveCall}
                 </span>
-                <a
-                  href="#avatar"
+                <span className="absolute end-4 top-4 flex items-center gap-1.5 rounded-full bg-white/90 py-1 pe-3 ps-1 text-xs font-bold tracking-[0.06em] text-ink">
+                  <img src={logoBadge} alt="" className="h-6 w-6 rounded-full object-cover" width={24} height={24} />
+                  ENARA
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
                   aria-label={tutorShowcase.playLabel}
                   className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-float transition-transform hover:scale-105"
                 >
                   <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
-                </a>
+                </button>
                 <p className="absolute inset-x-6 bottom-5 rounded-xl bg-ink/75 px-4 py-2.5 text-center text-[15px] text-white backdrop-blur-sm">
                   {tutorShowcase.answer}
                 </p>
@@ -65,6 +124,13 @@ export default function TutorShowcase() {
           </div>
         </div>
       </Container>
+      {videoOpen && (
+        <IntroVideoDialog
+          onClose={() => setVideoOpen(false)}
+          label={tutorShowcase.videoLabel}
+          closeLabel={tutorShowcase.closeVideoLabel}
+        />
+      )}
     </section>
   );
 }
