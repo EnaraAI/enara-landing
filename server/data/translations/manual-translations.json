@@ -5847,15 +5847,15 @@
     "179": {
       "ar_eg": {
         "question": "كام مدرسة شريكة عند ENARA؟",
-        "answer": "بروفايل شركة ENARA بيذكر أكتر من 15 مدرسة شريكة."
+        "answer": "ENARA شغالة حاليًا مع 5 مدارس ومركزين تعليميين."
       },
       "arabizi": {
         "question": "kam madrasa shareeka 3nd ENARA?",
-        "answer": "Company profile bta3 ENARA byzkr aktar men 15 madrasa shareeka."
+        "answer": "ENARA shaghala delwa2ty m3 5 madares w markazeen ta3leemeyeen."
       },
       "code_switch": {
         "question": "كام partner school عند ENARA؟",
-        "answer": "Company profile بتاع ENARA بيذكر أكتر من 15+ partner schools."
+        "answer": "ENARA شغالة حاليًا مع 5 schools و 2 learning centres."
       },
       "aliases": {
         "en": [
@@ -5880,15 +5880,15 @@
     "180": {
       "ar_eg": {
         "question": "ENARA وصلت لكام طالب؟",
-        "answer": "بروفايل الشركة بيذكر إن عدد الطلاب اللي تم الوصول لهم أكتر من 15,000."
+        "answer": "ENARA شغالة حاليًا مع 5 مدارس ومركزين تعليميين. لسه مش بننشر عدد إجمالي للطلاب."
       },
       "arabizi": {
         "question": "ENARA wsalt le kam taleb?",
-        "answer": "Company profile byzkr en 3adad el talaba elly tem el wosool lehom aktar men 15,000."
+        "answer": "ENARA shaghala delwa2ty m3 5 madares w markazeen ta3leemeyeen. Lessa msh bnenshor 3adad egmaly lel talaba."
       },
       "code_switch": {
         "question": "ENARA وصلت لكام student؟",
-        "answer": "Company profile بيذكر student reach أكتر من 15,000+."
+        "answer": "ENARA شغالة حاليًا مع 5 schools و 2 learning centres. لسه مش بننشر total student count."
       },
       "aliases": {
         "en": [

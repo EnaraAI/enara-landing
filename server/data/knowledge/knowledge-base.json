@@ -13369,19 +13369,19 @@
       "versions": {
         "en": {
           "question": "How many partner schools does ENARA have?",
-          "answer": "The ENARA company profile states 15+ partner schools."
+          "answer": "ENARA currently works with 5 schools and 2 learning centres."
         },
         "ar_eg": {
           "question": "كام مدرسة شريكة عند ENARA؟",
-          "answer": "بروفايل شركة ENARA بيذكر أكتر من 15 مدرسة شريكة."
+          "answer": "ENARA شغالة حاليًا مع 5 مدارس ومركزين تعليميين."
         },
         "arabizi": {
           "question": "kam madrasa shareeka 3nd ENARA?",
-          "answer": "Company profile bta3 ENARA byzkr aktar men 15 madrasa shareeka."
+          "answer": "ENARA shaghala delwa2ty m3 5 madares w markazeen ta3leemeyeen."
         },
         "code_switch": {
           "question": "كام partner school عند ENARA؟",
-          "answer": "Company profile بتاع ENARA بيذكر أكتر من 15+ partner schools."
+          "answer": "ENARA شغالة حاليًا مع 5 schools و 2 learning centres."
         }
       },
       "aliases": {
@@ -13414,10 +13414,12 @@
         "does",
         "enara",
         "have",
-        "the",
-        "company",
-        "profile",
-        "states"
+        "currently",
+        "works",
+        "with",
+        "and",
+        "learning",
+        "centres"
       ],
       "entities": [
         "enara",
@@ -13428,7 +13430,7 @@
         "arabizi": "draft_pending_human_review",
         "code_switch": "draft_pending_human_review"
       },
-      "contentHash": "029c961ddddbbed321fac5e4a748825150ab2ccdd0e7bee17216b3a94775a0f0"
+      "contentHash": "a625274cd51356414241b76aff9e3673362f50eb3e33bcec966d432b2dda9554"
     },
     {
       "id": "enara-q180",
@@ -13439,19 +13441,19 @@
       "versions": {
         "en": {
           "question": "How many students has ENARA reached?",
-          "answer": "The company profile states a student reach of 15,000+."
+          "answer": "ENARA currently works with 5 schools and 2 learning centres. We don't publish a total student count yet."
         },
         "ar_eg": {
           "question": "ENARA وصلت لكام طالب؟",
-          "answer": "بروفايل الشركة بيذكر إن عدد الطلاب اللي تم الوصول لهم أكتر من 15,000."
+          "answer": "ENARA شغالة حاليًا مع 5 مدارس ومركزين تعليميين. لسه مش بننشر عدد إجمالي للطلاب."
         },
         "arabizi": {
           "question": "ENARA wsalt le kam taleb?",
-          "answer": "Company profile byzkr en 3adad el talaba elly tem el wosool lehom aktar men 15,000."
+          "answer": "ENARA shaghala delwa2ty m3 5 madares w markazeen ta3leemeyeen. Lessa msh bnenshor 3adad egmaly lel talaba."
         },
         "code_switch": {
           "question": "ENARA وصلت لكام student؟",
-          "answer": "Company profile بيذكر student reach أكتر من 15,000+."
+          "answer": "ENARA شغالة حاليًا مع 5 schools و 2 learning centres. لسه مش بننشر total student count."
         }
       },
       "aliases": {
@@ -13485,13 +13487,15 @@
         "has",
         "enara",
         "reached",
-        "the",
-        "company",
-        "profile",
-        "states",
-        "student",
-        "reach",
-        "000"
+        "currently",
+        "works",
+        "with",
+        "schools",
+        "and",
+        "learning",
+        "centres",
+        "don't",
+        "publish"
       ],
       "entities": [
         "enara",
@@ -13503,7 +13507,7 @@
         "arabizi": "draft_pending_human_review",
         "code_switch": "draft_pending_human_review"
       },
-      "contentHash": "c31159e2ba0b5272dca5d32874bba16f5bdb07ab0371c4746e97c97c6c3323fc"
+      "contentHash": "ad2875abda5548151d716a821988edee8686be9928b9164889a93c70ead63fff"
     },
     {
       "id": "enara-q181",

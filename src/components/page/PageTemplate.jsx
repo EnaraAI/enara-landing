@@ -197,9 +197,10 @@ function Statement({ s }) {
 function Faq({ s }) {
   return (
     <section id={s.id} className="scroll-mt-24 bg-white py-14 sm:py-20">
-      <Container className="max-w-3xl">
-        <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">{s.title}</h2>
-        <div className="mt-8 divide-y divide-line border-y border-line">
+      <Container>
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">{s.title}</h2>
+          <div className="mt-8 divide-y divide-line border-y border-line">
           {s.items.map((item) => (
             <details key={item.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-ink">
@@ -209,6 +210,7 @@ function Faq({ s }) {
               <p className="mt-3 text-[16px] leading-relaxed text-muted">{item.a}</p>
             </details>
           ))}
+          </div>
         </div>
       </Container>
     </section>

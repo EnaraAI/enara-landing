@@ -5,6 +5,8 @@ import PageTemplate from "./components/page/PageTemplate.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import DemoPage from "./pages/DemoPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import LegalPage from "./pages/LegalPage.jsx";
+import { legalPages } from "./data/legal.js";
 import { pages } from "./data/pages.js";
 import { RouterProvider } from "./router.jsx";
 import { useRouter } from "./routerContext.js";
@@ -31,6 +33,10 @@ function resolve(path) {
       title: `${page.metaTitle} · Enara`,
       description: page.description,
     };
+  }
+  const legal = legalPages[path];
+  if (legal) {
+    return { render: () => <LegalPage page={legal} />, title: `${legal.metaTitle} · Enara`, description: legal.description };
   }
   return { render: () => <NotFoundPage />, title: "Page not found · Enara", description: HOME_DESCRIPTION };
 }

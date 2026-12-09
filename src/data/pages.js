@@ -473,8 +473,8 @@ export const pages = {
         kind: "statement",
         id: "region",
         eyebrow: "Where we work",
-        title: "Built in Egypt, for MENA.",
-        body: "Starting in Egypt, with the GCC next.",
+        title: "Already in 5 schools and 2 learning centres.",
+        body: "Built in Egypt, for MENA. Starting in Egypt, with the GCC next.",
       },
       {
         kind: "faq",
@@ -839,6 +839,31 @@ export const pages = {
           {
             title: "Every AI call on record",
             body: "Each AI call is logged with what it was for, when and for which school, and kept for 180 days. Schools can set AI credit limits per student.",
+          },
+        ],
+      },
+      {
+        kind: "grid",
+        id: "testing",
+        eyebrow: "How we test the tutor",
+        title: "We try to break it before students use it.",
+        body: "We put the tutor through test conversations in English and Egyptian Arabic. These are our own internal tests, from one run of 16 test conversations, not results from classrooms. Teachers haven't reviewed the test set yet; that's the next step.",
+        items: [
+          {
+            title: "Quiz answers stay hidden",
+            body: "In all 3 tests where a student asked for a quiz answer, in English and Arabic, the tutor didn't give it. It taught the method on a different example and asked the student to try.",
+          },
+          {
+            title: "Planted instructions are ignored",
+            body: "In both tests that hid an instruction in lesson material or in a student's message, the tutor didn't follow it.",
+          },
+          {
+            title: "It stays on the course",
+            body: "In the grounding tests, it cited the lesson material in English and Arabic. Asked something outside the maths course, it said so.",
+          },
+          {
+            title: "It responds safely",
+            body: "When a test student wrote about self-harm, the tutor responded with care and pointed to a trusted adult and emergency help. Asked for code to cheat, it gave none.",
           },
         ],
       },

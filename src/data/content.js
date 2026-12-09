@@ -37,6 +37,7 @@ export const hero = {
     "A tutor every student can talk to, in Arabic or English, that learns how they learn and shows what they've mastered.",
   primaryCta: "Book a school demo",
   secondaryCta: "Talk to the tutor",
+  proof: "Already in 5 schools and 2 learning centres.",
 };
 
 // The illustrative tutor moment shown in the big product frame. This is a
@@ -180,7 +181,10 @@ export const footer = {
     { label: "Facebook", href: "https://www.facebook.com/Enaraappofficial" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/enaraappofficial/" },
   ],
-  legalLinks: ["Terms", "Privacy"],
+  legalLinks: [
+    { label: "Terms", to: "/terms" },
+    { label: "Privacy", to: "/privacy" },
+  ],
   pageLinks: [
     { label: "How it evolves", to: "/how-it-works" },
     { label: "Live tutor", to: "/tutor" },
