@@ -35,6 +35,8 @@ export default function Hero() {
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
+
+        <p className="mt-8 text-[15px] font-semibold text-muted">{hero.proof}</p>
       </Container>
     </section>
   );
