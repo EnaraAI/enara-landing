@@ -3,6 +3,7 @@ import Container from "./ui/Container.jsx";
 import Button from "./ui/Button.jsx";
 import { finalCta } from "../data/content.js";
 import { PLATFORM_DEMO_URL } from "../config/platform.js";
+import { Link } from "../router.jsx";
 
 export default function FinalCta() {
   return (
@@ -13,7 +14,7 @@ export default function FinalCta() {
         </h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{finalCta.body}</p>
         <div className="mt-9 flex flex-col items-center gap-5 sm:flex-row sm:gap-7">
-          <Button href="mailto:partnerships@enara.app" variant="primary" className="px-7 py-3.5 text-[17px]">
+          <Button as={Link} to="/demo" variant="primary" className="px-7 py-3.5 text-[17px]">
             {finalCta.primaryCta}
           </Button>
           <a

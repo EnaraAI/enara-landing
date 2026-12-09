@@ -3,13 +3,28 @@
 // Layout: "Direction B · Daylight" (all light, large type, product close-ups).
 
 export const nav = {
-  links: [
-    { label: "Schools", href: "#schools" },
-    { label: "Centres", href: "#centres" },
-    { label: "Parents", href: "#parents" },
-    { label: "Live tutor", href: "#avatar" },
+  groups: [
+    {
+      label: "Product",
+      items: [
+        { label: "How it evolves", to: "/how-it-works", line: "The learning loop behind Enara" },
+        { label: "Live tutor", to: "/tutor", line: "Talks, draws, in Arabic or English" },
+        { label: "Teachers & evidence", to: "/teachers", line: "Where to step in, and why" },
+      ],
+    },
+    {
+      label: "Who it's for",
+      items: [
+        { label: "Schools", to: "/schools", line: "One system for the whole school" },
+        { label: "Learning centres", to: "/centres", line: "More students, same team" },
+        { label: "Parents & students", to: "/parents", line: "Help that teaches, not tells" },
+        { label: "Academies & workforce", to: "/academies", line: "Practise, assess, see who's ready" },
+      ],
+    },
   ],
+  links: [{ label: "Trust", to: "/trust" }],
   demoCta: "Book a demo",
+  demoTo: "/demo",
   tryDemoCta: "Try the demo",
   loginCta: "Log in",
 };
@@ -40,20 +55,24 @@ export const pillars = [
     word: "Talks.",
     body: "Students ask by voice or text, in Arabic or English, and the tutor answers out loud.",
     tone: "text-primary",
+    to: "/tutor#talks",
   },
   {
     word: "Draws.",
     body: "The idea appears on screen as it is explained: bars, graphs, diagrams.",
     tone: "text-primary-dark",
+    to: "/tutor#draws",
   },
   {
     word: "Evolves.",
     body: "Enara tests different teaching approaches and adapts to each student's thinking style.",
     tone: "text-ink",
+    to: "/how-it-works",
   },
 ];
 
 export const mastery = {
+  link: { label: "See what teachers get", to: "/teachers" },
   heading: "Know what every student has mastered.",
   body: "Admins and educators get dashboards that show learning progress and highlight where students are stuck.",
   sampleLabel: "Sample",
@@ -99,6 +118,7 @@ export const connects = {
 export const audiences = [
   {
     id: "schools",
+    to: "/schools",
     title: "Schools",
     line: "Results across every branch, with AI you control.",
     points: [
@@ -109,6 +129,7 @@ export const audiences = [
   },
   {
     id: "centres",
+    to: "/centres",
     title: "Learning centres",
     line: "A premium, always-on tutor without hiring more tutors.",
     points: [
@@ -119,6 +140,7 @@ export const audiences = [
   },
   {
     id: "parents",
+    to: "/parents",
     title: "Parents & students",
     line: "A patient tutor at any hour, in Arabic or English.",
     points: [
@@ -129,6 +151,7 @@ export const audiences = [
   },
   {
     id: "academies",
+    to: "/academies",
     title: "Academies & workforce",
     line: "The same tutor and assessments for training programmes.",
     points: [
@@ -149,8 +172,8 @@ export const finalCta = {
 export const footer = {
   contacts: [
     { label: "Partnership Inquiries", detail: "partnerships@enara.app", href: "mailto:partnerships@enara.app" },
-    { label: "Product Demo", detail: "Talk to the live tutor", href: "#avatar" },
-    { label: "Technical Integration", detail: "API & curriculum setup", href: "#connect" },
+    { label: "Product Demo", detail: "Book a demo", href: "/demo" },
+    { label: "Technical Integration", detail: "API & curriculum setup", href: "/#connect" },
     { label: "Investor Relations", detail: "invest@enara.app", href: "mailto:invest@enara.app" },
   ],
   social: [
@@ -158,4 +181,15 @@ export const footer = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/enaraappofficial/" },
   ],
   legalLinks: ["Terms", "Privacy"],
+  pageLinks: [
+    { label: "How it evolves", to: "/how-it-works" },
+    { label: "Live tutor", to: "/tutor" },
+    { label: "Teachers", to: "/teachers" },
+    { label: "Schools", to: "/schools" },
+    { label: "Centres", to: "/centres" },
+    { label: "Parents", to: "/parents" },
+    { label: "Academies", to: "/academies" },
+    { label: "Trust", to: "/trust" },
+    { label: "Book a demo", to: "/demo" },
+  ],
 };

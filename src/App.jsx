@@ -1,14 +1,55 @@
 import { useEffect, useState } from "react";
 import Nav from "./components/Nav.jsx";
-import Hero from "./components/Hero.jsx";
-import TutorShowcase from "./components/TutorShowcase.jsx";
-import Pillars from "./components/Pillars.jsx";
-import Mastery from "./components/Mastery.jsx";
-import AvatarExperience from "./components/AvatarExperience.jsx";
-import Audiences from "./components/Audiences.jsx";
-import Connects from "./components/Connects.jsx";
-import FinalCta from "./components/FinalCta.jsx";
 import Footer from "./components/Footer.jsx";
+import PageTemplate from "./components/page/PageTemplate.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import DemoPage from "./pages/DemoPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import { pages } from "./data/pages.js";
+import { RouterProvider } from "./router.jsx";
+import { useRouter } from "./routerContext.js";
+
+const HOME_TITLE = "Enara · The self-evolving learning ecosystem for MENA";
+const HOME_DESCRIPTION =
+  "Enara is the first self-evolving learning ecosystem for MENA: a live avatar tutor in Arabic and English, evidence of mastery for teachers, and tools for schools, centres, parents and students.";
+
+const fixedPages = {
+  "/": { render: () => <HomePage />, title: HOME_TITLE, description: HOME_DESCRIPTION },
+  "/demo": {
+    render: () => <DemoPage />,
+    title: "Book a demo · Enara",
+    description: "See Enara with your own curriculum. Book a guided walkthrough for your school, centre or academy.",
+  },
+};
+
+function resolve(path) {
+  if (fixedPages[path]) return fixedPages[path];
+  const page = pages[path];
+  if (page) {
+    return {
+      render: () => <PageTemplate page={page} />,
+      title: `${page.metaTitle} · Enara`,
+      description: page.description,
+    };
+  }
+  return { render: () => <NotFoundPage />, title: "Page not found · Enara", description: HOME_DESCRIPTION };
+}
+
+function Routes() {
+  const { path } = useRouter();
+  const { render, title, description } = resolve(path);
+
+  useEffect(() => {
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+  }, [title, description]);
+
+  return (
+    <main id="main" key={path}>
+      {render()}
+    </main>
+  );
+}
 
 // The platform app (enara-platform) is reverse-proxied under /app (see
 // vercel.json rewrites) and already knows how to read a `?course=` param,
@@ -49,22 +90,13 @@ export default function App() {
   }
 
   return (
-    <>
+    <RouterProvider>
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
       <Nav />
-      <main id="main">
-        <Hero />
-        <TutorShowcase />
-        <Pillars />
-        <Mastery />
-        <AvatarExperience />
-        <Audiences />
-        <Connects />
-        <FinalCta />
-      </main>
+      <Routes />
       <Footer />
-    </>
+    </RouterProvider>
   );
 }

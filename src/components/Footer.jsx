@@ -2,6 +2,7 @@ import { Facebook, Linkedin } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import { footer } from "../data/content.js";
 import logoMark from "../assets/enara-logo-mark-white.png";
+import { Link } from "../router.jsx";
 
 export default function Footer() {
   return (
@@ -14,17 +15,29 @@ export default function Footer() {
               <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white/40">
                 {item.label}
               </h3>
-              <a
-                href={item.href}
+              <Link
+                to={item.href}
                 className="mt-3 inline-block break-words text-sm font-semibold text-white hover:text-primary-100"
               >
                 {item.detail}
-              </a>
+              </Link>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
+        <nav aria-label="Site" className="mt-14 border-t border-white/10 pt-8">
+          <ul className="flex flex-wrap gap-x-7 gap-y-3">
+            {footer.pageLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-sm text-white/70 hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
           <div className="flex items-center gap-3">
             {/* The lockup sits in the middle of a 1200px square with wide padding: crop to it. */}
             <span role="img" aria-label="Enara · إنارة" className="relative block h-7 w-[75px] overflow-hidden">
