@@ -1,7 +1,8 @@
-import { Check } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { audiences } from "../data/content.js";
+import { Link } from "../router.jsx";
 
 export default function Audiences() {
   const { ref, visible } = useReveal(0.1);
@@ -21,6 +22,13 @@ export default function Audiences() {
                 </li>
               ))}
             </ul>
+            <Link
+              to={a.to}
+              className="mt-2 inline-flex w-fit items-center gap-0.5 text-[15px] font-semibold text-primary hover:text-primary-dark"
+            >
+              Learn more<span className="sr-only"> about Enara for {a.title.toLowerCase()}</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </article>
         ))}
       </Container>

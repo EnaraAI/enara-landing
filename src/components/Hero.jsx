@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import Button from "./ui/Button.jsx";
 import { hero } from "../data/content.js";
+import { Link } from "../router.jsx";
 
 export default function Hero() {
   return (
@@ -23,7 +24,7 @@ export default function Hero() {
         </p>
 
         <div className="mt-9 flex flex-col items-center gap-5 sm:flex-row sm:gap-7">
-          <Button href="#contact" variant="primary" className="px-7 py-3.5 text-[17px]">
+          <Button as={Link} to="/demo" variant="primary" className="px-7 py-3.5 text-[17px]">
             {hero.primaryCta}
           </Button>
           <a

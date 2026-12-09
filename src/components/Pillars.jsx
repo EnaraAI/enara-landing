@@ -1,4 +1,6 @@
+import { ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
+import { Link } from "../router.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { pillars } from "../data/content.js";
 
@@ -12,6 +14,14 @@ export default function Pillars() {
           <div key={p.word} className="flex flex-col gap-3">
             <h2 className={`text-5xl font-extrabold tracking-[-0.04em] lg:text-6xl ${p.tone}`}>{p.word}</h2>
             <p className="max-w-sm text-lg leading-relaxed text-muted">{p.body}</p>
+            <Link
+              to={p.to}
+              className="inline-flex w-fit items-center gap-0.5 text-[15px] font-semibold text-primary hover:text-primary-dark"
+            >
+              Learn more
+              <span className="sr-only"> about how the tutor {p.word.toLowerCase().replace(".", "")}</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         ))}
       </Container>

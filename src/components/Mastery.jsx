@@ -1,4 +1,6 @@
+import { ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
+import { Link } from "../router.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { mastery } from "../data/content.js";
 
@@ -18,6 +20,13 @@ export default function Mastery() {
               {mastery.heading}
             </h2>
             <p className="max-w-xl text-lg leading-relaxed text-muted">{mastery.body}</p>
+            <Link
+              to={mastery.link.to}
+              className="inline-flex items-center gap-0.5 text-[17px] font-semibold text-primary hover:text-primary-dark"
+            >
+              {mastery.link.label}
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
           </div>
 
           <figure className="w-full max-w-3xl rounded-3xl bg-white p-6 text-left shadow-float sm:p-8">
