@@ -3,6 +3,7 @@ import Container from "./ui/Container.jsx";
 import { Link } from "../router.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { mastery } from "../data/content.js";
+import Highlight from "./ui/Highlight.jsx";
 
 export default function Mastery() {
   const { ref, visible } = useReveal();
@@ -17,7 +18,7 @@ export default function Mastery() {
         >
           <div className="flex max-w-3xl flex-col items-center gap-5">
             <h2 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-ink sm:text-6xl">
-              {mastery.heading}
+              <Highlight>{mastery.heading}</Highlight>
             </h2>
             <p className="max-w-xl text-lg leading-relaxed text-muted">{mastery.body}</p>
             <Link

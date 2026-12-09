@@ -3,6 +3,7 @@ import Container from "./ui/Container.jsx";
 import Button from "./ui/Button.jsx";
 import { hero } from "../data/content.js";
 import { Link } from "../router.jsx";
+import Highlight from "./ui/Highlight.jsx";
 
 export default function Hero() {
   return (
@@ -16,15 +17,7 @@ export default function Hero() {
         </p>
 
         <h1 className="mt-6 max-w-6xl text-[2.6rem] font-extrabold leading-[1] tracking-[-0.045em] text-ink sm:text-7xl lg:text-[6rem]">
-          {hero.headline.split(/(MENA)/).map((part, i) =>
-            part === "MENA" ? (
-              <span key={i} className="text-primary">
-                {part}
-              </span>
-            ) : (
-              part
-            ),
-          )}
+          <Highlight>{hero.headline}</Highlight>
         </h1>
 
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-[1.4rem] sm:leading-relaxed">

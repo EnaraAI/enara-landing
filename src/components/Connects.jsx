@@ -1,6 +1,7 @@
 import Container from "./ui/Container.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { connects } from "../data/content.js";
+import Highlight from "./ui/Highlight.jsx";
 
 export default function Connects() {
   const { ref, visible } = useReveal();
@@ -9,7 +10,7 @@ export default function Connects() {
     <section id="connect" className="bg-white py-24 sm:py-32" ref={ref}>
       <Container className={`reveal ${visible ? "is-visible" : ""}`}>
         <h2 className="max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-ink sm:text-6xl">
-          {connects.heading}
+          <Highlight>{connects.heading}</Highlight>
         </h2>
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {connects.steps.map((step, i) => (
