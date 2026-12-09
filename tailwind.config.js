@@ -9,15 +9,20 @@ export default {
     },
     extend: {
       colors: {
-        ink: "#000000",
+        ink: "#111C2C",
+        navy: "#0B1F3A",
         primary: {
-          DEFAULT: "#0054AA",
-          dark: "#00376F",
-          50: "#EAF2FB",
+          DEFAULT: "#0056D2",
+          dark: "#0B3D91",
+          light: "#6B9BFF",
+          soft: "#8FB4F0",
+          50: "#EEF4FF",
+          100: "#DBE7FD",
         },
         accent: "#216BD8",
-        signal: "#F0CB15",
-        skyfield: "#D4E7FB",
+        mist: "#F5F5F7",
+        line: "#DCE2EA",
+        muted: "#566376",
         surface: {
           DEFAULT: "#FFFFFF",
           dim: "#F7F9FC",
@@ -25,6 +30,7 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
+        arabic: ["IBM Plex Sans Arabic", "Inter", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       maxWidth: {
@@ -33,9 +39,12 @@ export default {
       borderRadius: {
         DEFAULT: "4px",
         card: "8px",
+        panel: "28px",
+        stage: "36px",
       },
       boxShadow: {
-        elevated: "0 20px 40px -20px rgba(0, 84, 170, 0.18)",
+        elevated: "0 20px 40px -20px rgba(0, 86, 210, 0.25)",
+        float: "0 24px 64px rgba(17, 28, 44, 0.10)",
       },
       spacing: {
         18: "4.5rem",
