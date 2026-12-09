@@ -8,7 +8,8 @@
 import { isAzureSpeechConfigured } from "./azureSpeechService.js";
 
 const ANAM_SESSION_ENDPOINT = "https://api.anam.ai/v1/auth/session-token";
-const SESSION_TTL_MS = 10 * 60 * 1000;
+// Anam only checks the token when a session starts; 120 s is its minimum.
+const TOKEN_TTL_SECONDS = 120;
 
 export class AnamNotConfiguredError extends Error {
   constructor() {
@@ -27,27 +28,13 @@ export function isAnamConfigured() {
   return Boolean(process.env.ANAM_API_KEY && process.env.ANAM_AVATAR_ID);
 }
 
-// One in-memory session per browser client (keyed by the caller-supplied
-// clientSessionId, e.g. a value stored in sessionStorage), so a React
-// re-render or hot-reload reuses the existing Anam session instead of
-// creating a duplicate one. Expired entries are swept lazily.
-const activeSessions = new Map();
-
-function sweepExpired() {
-  const now = Date.now();
-  for (const [id, session] of activeSessions.entries()) {
-    if (now > session.expiresAt) activeSessions.delete(id);
-  }
-}
-
-export async function createOrReuseAnamSession(clientSessionId) {
+// Creates a fresh token for exactly one live call. There is deliberately no
+// server-side token reuse: every token handed out is one counted call (see
+// liveCallGate.js), and maxSessions: 1 stops a token from starting a second
+// stream. maxSessionLengthSeconds makes Anam end the call itself, so the
+// 3-minute cap holds even if the visitor's browser ignores the client timer.
+export async function createAnamSession({ maxSessionLengthSeconds }) {
   if (!isAnamConfigured()) throw new AnamNotConfiguredError();
-  sweepExpired();
-
-  const existing = activeSessions.get(clientSessionId);
-  if (existing && Date.now() < existing.expiresAt - 30_000) {
-    return existing;
-  }
 
   const response = await fetch(ANAM_SESSION_ENDPOINT, {
     method: "POST",
@@ -69,6 +56,8 @@ export async function createOrReuseAnamSession(clientSessionId) {
     // silent). ANAM_VOICE_ID should be a multilingual voice: answers are in
     // English or Egyptian Arabic and a session keeps one voice.
     body: JSON.stringify({
+      maxSessions: 1,
+      expiresInSeconds: TOKEN_TTL_SECONDS,
       // A complete persona (name and LLM mode) is required: sessions without
       // one are rejected by the provider as "legacy session tokens".
       // CUSTOMER_CLIENT_V1 keeps the provider's own LLM off: the avatar only
@@ -79,6 +68,7 @@ export async function createOrReuseAnamSession(clientSessionId) {
         avatarId: process.env.ANAM_AVATAR_ID,
         ...(isAzureSpeechConfigured() ? { enableAudioPassthrough: true } : {}),
         ...(anamVoiceId() ? { voiceId: anamVoiceId() } : {}),
+        maxSessionLengthSeconds,
       },
     }),
   });
@@ -90,19 +80,8 @@ export async function createOrReuseAnamSession(clientSessionId) {
   }
 
   const data = await response.json();
-  const session = {
+  return {
     sessionToken: data.sessionToken,
-    expiresAt: Date.now() + SESSION_TTL_MS,
+    expiresAt: Date.now() + TOKEN_TTL_SECONDS * 1000,
   };
-  activeSessions.set(clientSessionId, session);
-  return session;
-}
-
-export function invalidateAnamSession(clientSessionId) {
-  activeSessions.delete(clientSessionId);
-}
-
-// Test-only helper.
-export function _resetAnamSessions() {
-  activeSessions.clear();
 }

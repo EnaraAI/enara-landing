@@ -40,7 +40,7 @@ export const LEADS_PAGE_HTML = `<!doctype html>
 <body>
 <main>
   <h1>Enara live-call leads</h1>
-  <p class="sub">Visitors who left an email to start the live avatar call. Newest first.</p>
+  <p class="sub">Visitors who left an email to start the live avatar call. Newest first. Months and days follow Cairo time.</p>
   <form id="unlock" method="post" action="#" autocomplete="off">
     <label for="token" class="sr">Admin token</label>
     <input id="token" type="password" placeholder="Admin token (ENARA_ADMIN_TOKEN)" autocomplete="off" required>
@@ -77,8 +77,10 @@ export const LEADS_PAGE_SCRIPT = `(() => {
 
   function render(data) {
     leads = data.leads || [];
-    const t = data.today || {};
-    $("today").textContent = "Calls today (" + t.day + " UTC): " + t.callsToday + " of " + t.dailyCap + " · " + leads.length + " leads shown";
+    const u = data.usage || {};
+    $("today").textContent = "Calls this month (" + u.month + "): " + u.callsThisMonth + " of " + u.monthlyCap
+      + " · Today (" + u.day + "): " + u.callsToday + " of " + u.dailyCap
+      + " · Live now: " + (u.callLiveNow ? "yes" : "no") + " · " + leads.length + " leads shown";
     const body = $("rows");
     body.replaceChildren();
     for (const lead of leads) {
