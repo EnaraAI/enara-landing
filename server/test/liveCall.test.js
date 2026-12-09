@@ -1,4 +1,5 @@
-// Live avatar call: email gate, daily caps, leads file and admin viewer.
+// Live avatar call: email gate, caps (monthly / daily / per email / per IP),
+// the single live slot, the leads file and the admin viewer.
 // Anam is never called for real here: global fetch is stubbed.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import express from "express";
@@ -10,7 +11,7 @@ import path from "node:path";
 // env.js reads process.env at import time, so set what it needs first.
 process.env.ENARA_ADMIN_TOKEN = "test-admin-token";
 const { createEnaraRouter } = await import("../src/routes/enara.js");
-const { createLiveCallGate, emailCapKey } = await import("../src/services/liveCallGate.js");
+const { createLiveCallGate, emailCapKey, cairoDay } = await import("../src/services/liveCallGate.js");
 
 const FAKE_ANAM_TOKEN = "anam-session-token-SHOULD-NOT-BE-LOGGED";
 
@@ -23,9 +24,11 @@ function makeGate(overrides = {}) {
   return createLiveCallGate({
     countersPath: path.join(dir, "counters.json"),
     leadsPath: path.join(dir, "nested", "leads.jsonl"),
-    dailyCap: 10,
+    monthlyCap: 10,
+    dailyCap: 3,
     perEmailCap: 2,
     perIpCap: 2,
+    busyHoldSeconds: 240,
     hashKey: "k",
     now: () => clock,
     ...overrides,
@@ -48,6 +51,14 @@ function makeApp(liveCallGate = gate) {
 const body = (extra = {}) => ({ email: "teacher@school.org", org: "Cairo School", consent: true, language: "en", clientSessionId: "tab-1", ...extra });
 const start = (app, payload, ip = "203.0.113.1") =>
   request(app).post("/api/enara/avatar/session").set("X-Forwarded-For", ip).send(payload);
+const end = (app, callId) => request(app).post("/api/enara/avatar/session/end").send({ callId });
+
+// A whole call: start it and, if it was accepted, hang up so the live slot frees.
+async function call(app, payload, ip) {
+  const res = await start(app, payload, ip);
+  if (res.status === 200) await end(app, res.body.callId);
+  return res;
+}
 
 beforeEach(() => {
   dir = mkdtempSync(path.join(tmpdir(), "enara-livecall-"));
@@ -85,19 +96,25 @@ describe("POST /avatar/session validation", () => {
     const res = await start(makeApp(), body({ email: "  Teacher@School.ORG " }));
     expect(res.status).toBe(200);
     expect(res.body.sessionToken).toBe(FAKE_ANAM_TOKEN);
+    expect(res.body.callId).toMatch(/^[0-9a-f]{32}$/);
     expect(res.body.maxCallSeconds).toBe(180);
     expect(res.body.idleSeconds).toBe(30);
 
     const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(sent.maxSessions).toBe(1);
     expect(sent.personaConfig.maxSessionLengthSeconds).toBe(180);
+    expect(gate.readLeads()[0].email).toBe("teacher@school.org");
   });
 
   it("returns 503 without counting a call when Anam is not configured", async () => {
     delete process.env.ANAM_API_KEY;
     const res = await start(makeApp(), body());
     expect(res.status).toBe(503);
-    expect(gate.stats().callsToday).toBe(0);
+    expect(gate.stats()).toMatchObject({ callsToday: 0, callsThisMonth: 0, callLiveNow: false });
+  });
+
+  it("rejects a malformed callId on /avatar/session/end", async () => {
+    expect((await end(makeApp(), "nope")).status).toBe(400);
   });
 });
 
@@ -123,9 +140,9 @@ describe("leads", () => {
   it("does not write a lead when a call is refused", async () => {
     const app = makeApp();
     vi.spyOn(console, "log").mockImplementation(() => {});
-    await start(app, body());
-    await start(app, body());
-    await start(app, body());
+    await call(app, body());
+    await call(app, body());
+    await call(app, body());
     expect(gate.readLeads()).toHaveLength(2);
   });
 });
@@ -135,9 +152,9 @@ describe("caps", () => {
 
   it("allows 2 calls per email per day, including via a +tag alias or another device", async () => {
     const app = makeApp();
-    expect((await start(app, body(), "198.51.100.1")).status).toBe(200);
-    expect((await start(app, body({ email: "teacher+2@school.org" }), "198.51.100.2")).status).toBe(200);
-    const third = await start(app, body({ email: "TEACHER@school.org" }), "198.51.100.3");
+    expect((await call(app, body(), "198.51.100.1")).status).toBe(200);
+    expect((await call(app, body({ email: "teacher+2@school.org" }), "198.51.100.2")).status).toBe(200);
+    const third = await call(app, body({ email: "TEACHER@school.org" }), "198.51.100.3");
     expect(third.status).toBe(429);
     expect(third.body.error.code).toBe("LIVE_CALL_EMAIL_LIMIT");
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -145,35 +162,58 @@ describe("caps", () => {
 
   it("allows 2 calls per IP per day across different emails", async () => {
     const app = makeApp();
-    expect((await start(app, body({ email: "a@x.org" }))).status).toBe(200);
-    expect((await start(app, body({ email: "b@x.org" }))).status).toBe(200);
-    const third = await start(app, body({ email: "c@x.org" }));
+    expect((await call(app, body({ email: "a@x.org" }))).status).toBe(200);
+    expect((await call(app, body({ email: "b@x.org" }))).status).toBe(200);
+    const third = await call(app, body({ email: "c@x.org" }));
     expect(third.status).toBe(429);
     expect(third.body.error.code).toBe("LIVE_CALL_IP_LIMIT");
   });
 
-  it("stops everyone once the global daily cap is reached", async () => {
+  it("stops everyone once the daily cap (3) is reached", async () => {
     const app = makeApp();
-    for (let i = 0; i < 10; i++) {
-      expect((await start(app, body({ email: `u${i}@x.org` }), `192.0.2.${i}`)).status).toBe(200);
+    for (let i = 0; i < 3; i++) {
+      expect((await call(app, body({ email: `u${i}@x.org` }), `192.0.2.${i}`)).status).toBe(200);
     }
-    const eleventh = await start(app, body({ email: "late@x.org" }), "192.0.2.200");
-    expect(eleventh.status).toBe(429);
-    expect(eleventh.body.error.code).toBe("LIVE_CALL_DAILY_LIMIT");
-    expect(fetchMock).toHaveBeenCalledTimes(10);
+    const fourth = await call(app, body({ email: "late@x.org" }), "192.0.2.200");
+    expect(fourth.status).toBe(429);
+    expect(fourth.body.error.code).toBe("LIVE_CALL_DAILY_LIMIT");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
-  it("honours a configured global cap", async () => {
-    const app = makeApp(makeGate({ dailyCap: 1 }));
-    expect((await start(app, body({ email: "a@x.org" }), "192.0.2.1")).status).toBe(200);
-    expect((await start(app, body({ email: "b@x.org" }), "192.0.2.2")).body.error.code).toBe("LIVE_CALL_DAILY_LIMIT");
+  it("spends a monthly budget (10) across days, then refuses until the next Cairo month", async () => {
+    const app = makeApp();
+    let n = 0;
+    // 3 a day for 3 days, then 1 more on day 4 = 10 calls.
+    for (const day of ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"]) {
+      clock = new Date(`${day}T10:00:00Z`);
+      const perDay = day === "2026-12-12" ? 1 : 3;
+      for (let i = 0; i < perDay; i++, n++) {
+        expect((await call(app, body({ email: `m${n}@x.org` }), `192.0.2.${n}`)).status).toBe(200);
+      }
+    }
+    expect(gate.stats()).toMatchObject({ callsThisMonth: 10, callsToday: 1 });
+    const over = await call(app, body({ email: "over@x.org" }), "192.0.2.250");
+    expect(over.status).toBe(429);
+    expect(over.body.error.code).toBe("LIVE_CALL_MONTHLY_LIMIT");
+
+    // 23:30 UTC on 31 Dec is already 1 Jan in Cairo (UTC+2): a new month.
+    clock = new Date("2026-12-31T23:30:00Z");
+    expect(cairoDay(clock)).toBe("2027-01-01");
+    expect((await call(app, body({ email: "newyear@x.org" }), "192.0.2.251")).status).toBe(200);
+    expect(gate.stats()).toMatchObject({ month: "2027-01", callsThisMonth: 1 });
+  });
+
+  it("honours configured caps", async () => {
+    const app = makeApp(makeGate({ monthlyCap: 1 }));
+    expect((await call(app, body({ email: "a@x.org" }), "192.0.2.1")).status).toBe(200);
+    expect((await call(app, body({ email: "b@x.org" }), "192.0.2.2")).body.error.code).toBe("LIVE_CALL_MONTHLY_LIMIT");
   });
 
   it("reusing the same clientSessionId never bypasses the caps", async () => {
     const app = makeApp();
-    await start(app, body({ clientSessionId: "same" }));
-    await start(app, body({ clientSessionId: "same" }));
-    const res = await start(app, body({ clientSessionId: "same" }));
+    await call(app, body({ clientSessionId: "same" }));
+    await call(app, body({ clientSessionId: "same" }));
+    const res = await call(app, body({ clientSessionId: "same" }));
     expect(res.status).toBe(429);
     expect(gate.stats().callsToday).toBe(2);
   });
@@ -183,25 +223,28 @@ describe("caps", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const app = makeApp();
     expect((await start(app, body())).status).toBe(503);
-    expect(gate.stats().callsToday).toBe(0);
-    expect((await start(app, body())).status).toBe(200);
-    expect((await start(app, body())).status).toBe(200);
+    expect(gate.stats()).toMatchObject({ callsToday: 0, callsThisMonth: 0, callLiveNow: false });
+    expect((await call(app, body())).status).toBe(200);
+    expect((await call(app, body())).status).toBe(200);
   });
 
-  it("keeps the day's counts across a restart (counters file) and resets on a new UTC day", async () => {
-    await start(makeApp(), body());
-    await start(makeApp(), body());
+  it("keeps counts across a restart (counters file) and resets daily counts on a new Cairo day", async () => {
+    await call(makeApp(), body());
+    await call(makeApp(), body());
     expect(existsSync(path.join(dir, "counters.json"))).toBe(true);
     expect(readFileSync(path.join(dir, "counters.json"), "utf-8")).not.toContain("teacher");
 
-    const restarted = makeApp(makeGate()); // fresh process, same file
-    expect((await start(restarted, body())).body.error.code).toBe("LIVE_CALL_EMAIL_LIMIT");
+    const restartedGate = makeGate(); // fresh process, same file
+    const restarted = makeApp(restartedGate);
+    expect((await call(restarted, body())).body.error.code).toBe("LIVE_CALL_EMAIL_LIMIT");
 
-    clock = new Date("2026-12-10T00:00:01Z");
-    expect((await start(restarted, body())).status).toBe(200);
+    // 22:30 UTC is 00:30 the next day in Cairo.
+    clock = new Date("2026-12-09T22:30:00Z");
+    expect((await call(restarted, body())).status).toBe(200);
+    expect(restartedGate.stats()).toMatchObject({ callsToday: 1, callsThisMonth: 3 });
   });
 
-  it("treats a missing or corrupt counters file as a fresh day", () => {
+  it("treats a missing or corrupt counters file as a fresh start", () => {
     const g = makeGate({ countersPath: path.join(dir, "does-not-exist", "c.json") });
     expect(g.reserve({ email: "a@x.org", ip: "1.1.1.1" }).ok).toBe(true);
   });
@@ -211,12 +254,50 @@ describe("caps", () => {
   });
 });
 
+describe("one live call at a time", () => {
+  beforeEach(() => vi.spyOn(console, "log").mockImplementation(() => {}));
+
+  it("tells a second visitor the tutor is busy, without counting it", async () => {
+    const app = makeApp();
+    const first = await start(app, body({ email: "a@x.org" }), "192.0.2.1");
+    expect(first.status).toBe(200);
+
+    const second = await start(app, body({ email: "b@x.org" }), "192.0.2.2");
+    expect(second.status).toBe(429);
+    expect(second.body.error.code).toBe("LIVE_CALL_BUSY");
+    expect(gate.stats()).toMatchObject({ callsToday: 1, callLiveNow: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Only the real callId frees the slot.
+    await end(app, "0".repeat(32));
+    expect((await start(app, body({ email: "b@x.org" }), "192.0.2.2")).body.error.code).toBe("LIVE_CALL_BUSY");
+    expect((await end(app, first.body.callId)).status).toBe(204);
+    expect((await start(app, body({ email: "b@x.org" }), "192.0.2.2")).status).toBe(200);
+  });
+
+  it("frees the slot by itself if the browser never reports the end", async () => {
+    const app = makeApp();
+    await start(app, body({ email: "a@x.org" }), "192.0.2.1");
+    clock = new Date(clock.getTime() + 239_000);
+    expect((await start(app, body({ email: "b@x.org" }), "192.0.2.2")).body.error.code).toBe("LIVE_CALL_BUSY");
+    clock = new Date(clock.getTime() + 2_000);
+    expect((await start(app, body({ email: "b@x.org" }), "192.0.2.2")).status).toBe(200);
+  });
+
+  it("reports a cap before busy, so a capped visitor isn't told to retry", async () => {
+    const app = makeApp(makeGate({ perEmailCap: 1 }));
+    await call(app, body());
+    await start(app, body({ email: "other@x.org" }), "192.0.2.9"); // someone is live now
+    expect((await start(app, body(), "192.0.2.10")).body.error.code).toBe("LIVE_CALL_EMAIL_LIMIT");
+  });
+});
+
 describe("admin leads", () => {
   beforeEach(() => vi.spyOn(console, "log").mockImplementation(() => {}));
 
   it("refuses without the admin token and returns leads with it", async () => {
     const app = makeApp();
-    await start(app, body());
+    await call(app, body());
 
     expect((await request(app).get("/api/enara/admin/leads")).status).toBe(401);
     expect((await request(app).get("/api/enara/admin/leads").set("x-admin-token", "wrong")).status).toBe(401);
@@ -225,12 +306,12 @@ describe("admin leads", () => {
     expect(ok.status).toBe(200);
     expect(ok.headers["cache-control"]).toBe("no-store");
     expect(ok.body.leads[0].email).toBe("teacher@school.org");
-    expect(ok.body.today).toMatchObject({ callsToday: 1, dailyCap: 10 });
+    expect(ok.body.usage).toMatchObject({ timeZone: "Africa/Cairo", callsToday: 1, callsThisMonth: 1, monthlyCap: 10, dailyCap: 3 });
   });
 
   it("serves the viewer page without any data or token in it", async () => {
     const app = makeApp();
-    await start(app, body());
+    await call(app, body());
     const page = await request(app).get("/api/enara/admin/leads/view");
     expect(page.status).toBe(200);
     expect(page.headers["content-type"]).toMatch(/html/);

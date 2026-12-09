@@ -1,6 +1,8 @@
-// Local/long-running dev entry point. Production (Vercel) uses
-// api/[...path].js at the repo root instead, which imports { app,
-// ensureReady } directly and never calls listen().
+// Server entry point, used both locally and in production: enara.app runs
+// this as one long-lived Node process behind Caddy, which proxies /api/enara
+// to it. The live-call caps and leads file rely on that (one process, local
+// disk). api/[...path].js is an unused serverless wrapper kept from an
+// earlier Vercel setup; it is not what serves enara.app.
 import { app, ensureReady } from "./app.js";
 import { env } from "./config/env.js";
 

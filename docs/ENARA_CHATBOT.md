@@ -340,13 +340,25 @@ homepage-embedded entry point, `/chat` is the full-page one.
 
 ## Anam session lifecycle
 
-`server/src/services/anamService.js`: `POST /api/enara/avatar/session` takes
-a client-generated `clientSessionId` (stored in `sessionStorage`, survives
-component remounts) and either reuses an existing in-memory session (if it
-has >30s left before expiry) or requests a new one from Anam — the API key
-never leaves the backend. `src/enara-chat/hooks/useAnamAvatar.js` guards
-against React re-render duplicate requests with a `requestedRef` flag, in
-addition to the backend's own session reuse.
+`POST /api/enara/avatar/session` opens a live call only for a visitor who
+left an email and ticked the consent box (zod-validated: `email`, optional
+`org`, `consent: true`, `language`). `server/src/services/liveCallGate.js`
+then applies, in order: a monthly budget (`ENARA_LIVE_CALL_MONTHLY_CAP`,
+default 10), a daily total (`ENARA_LIVE_CALL_DAILY_CAP`, default 3), 2 per
+email and 2 per IP a day (months and days in Africa/Cairo), and a single
+live slot (Anam allows one concurrent session; a second visitor gets
+`429 LIVE_CALL_BUSY`). Refusals are `429` with `LIVE_CALL_*` codes. Counters
+are saved to a small JSON file so a restart keeps them; a deploy that wipes
+the file resets them. Each accepted call appends one JSON line (time, email,
+org, IP hash, language) to `ENARA_LEADS_PATH` and logs the same line to
+stdout; admins read them at `/api/enara/admin/leads/view` with
+`ENARA_ADMIN_TOKEN`. `anamService.js` creates a fresh token per call with
+`maxSessions: 1`, `expiresInSeconds: 120` and
+`personaConfig.maxSessionLengthSeconds` (default 180), so Anam itself ends
+the call at 3 minutes and a token can't start a second stream; there is no
+server-side token reuse. The browser also ends the call after 3 minutes or
+30 s without a question, and reports the end
+(`POST /api/enara/avatar/session/end`) to free the live slot.
 
 On the frontend, `useAnamAvatar.js` dynamically imports the real
 `@anam-ai/js-sdk` (`createClient(sessionToken)`,

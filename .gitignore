@@ -5,3 +5,6 @@ dist/
 !.env.example
 .vercel/
 *.log
+
+# Live-call leads and counters written by the server at runtime
+server/data/runtime/

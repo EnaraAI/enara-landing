@@ -1,4 +1,4 @@
-import { forwardRef, useId, useImperativeHandle } from "react";
+import { forwardRef, useEffect, useId, useImperativeHandle } from "react";
 import { Loader2, Video, VideoOff, WifiOff } from "lucide-react";
 import avatarPhoto from "../../assets/enara-avatar-tutor.jpg";
 import { useAnamAvatar } from "../hooks/useAnamAvatar.js";
@@ -6,18 +6,31 @@ import { useContent } from "../../data/index.js";
 
 /**
  * The Anam avatar is opt-in: it only connects (a live, billed session) when
- * the visitor presses the toggle below. `talk` is exposed via ref so the
- * chat widget can hand it finished RAG answers without owning the Anam
- * session itself.
+ * the visitor presses the toggle below and has given an email. Pressing
+ * "on" calls `onTurnOn`, which lets the page ask for the email first and
+ * then call `connect(lead)` via the ref. `talk` is exposed the same way so
+ * the chat widget can hand it finished RAG answers without owning the Anam
+ * session itself. `onStatus` reports the state and any issue (cap reached,
+ * tutor busy, call ended) so the page can explain it next to the stage.
  */
-const AvatarStage = forwardRef(function AvatarStage(_props, ref) {
+const AvatarStage = forwardRef(function AvatarStage({ onTurnOn, onStatus }, ref) {
   const videoElementId = useId().replace(/:/g, "");
-  const { state, errorMessage, connect, disconnect, talk } = useAnamAvatar(videoElementId);
+  const { state, issue, connect, disconnect, talk, noteActivity } = useAnamAvatar(videoElementId);
   const labels = useContent().ui.avatar.stage;
+  const issueLabels = useContent().avatarSection.liveCall.issues;
 
-  useImperativeHandle(ref, () => ({ talk, isConnected: state === "connected" }), [talk, state]);
+  useImperativeHandle(
+    ref,
+    () => ({ talk, connect, disconnect, noteActivity, isConnected: state === "connected" }),
+    [talk, connect, disconnect, noteActivity, state]
+  );
+
+  useEffect(() => {
+    onStatus?.({ state, issue });
+  }, [state, issue, onStatus]);
 
   const isLive = state === "connected" || state === "connecting";
+  const stateLabel = labels[state] || labels.disconnected;
 
   return (
     <div className="relative aspect-square w-full overflow-hidden rounded-card border border-white/10 bg-slate-900">
@@ -44,12 +57,12 @@ const AvatarStage = forwardRef(function AvatarStage(_props, ref) {
           }`}
           aria-hidden="true"
         />
-        <span className="font-mono text-[11px] font-semibold text-white">{labels[state]}</span>
+        <span className="font-mono text-[11px] font-semibold text-white">{stateLabel}</span>
       </div>
 
       <button
         type="button"
-        onClick={isLive ? disconnect : connect}
+        onClick={() => (isLive ? disconnect() : onTurnOn ? onTurnOn() : connect())}
         aria-pressed={isLive}
         aria-label={isLive ? labels.turnOff : labels.turnOn}
         className="absolute end-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60"
@@ -66,7 +79,7 @@ const AvatarStage = forwardRef(function AvatarStage(_props, ref) {
       {(state === "unavailable" || state === "error") && (
         <div className="absolute inset-x-4 bottom-4 flex items-start gap-2 rounded-lg bg-black/60 p-3 text-xs text-white/80 backdrop-blur-sm">
           <WifiOff className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-          <span>{errorMessage}</span>
+          <span>{issueLabels[issue] || issueLabels.connectFailed}</span>
         </div>
       )}
     </div>

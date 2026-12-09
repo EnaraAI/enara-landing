@@ -94,6 +94,37 @@ export const avatarSection = {
   unavailableNotice:
     "Voice input isn't available in this browser. Text questions above still work.",
   avatarUnavailableNotice: "The live avatar isn't configured in this environment yet — you can still chat by text.",
+  // The live avatar call opens only after the visitor leaves an email.
+  // {minutes} and {seconds} are filled in from the call limits.
+  liveCall: {
+    title: "Talk to the avatar live",
+    intro: "Leave your email to start a live call. Text chat stays open without one.",
+    emailLabel: "Email",
+    emailPlaceholder: "you@school.org",
+    orgLabel: "School or organisation (optional)",
+    orgPlaceholder: "e.g. Nile International School",
+    consent: "Enara may contact me about Enara.",
+    limitsNote: "Calls last up to {minutes} minutes and end after {seconds} seconds without a question.",
+    submit: "Start live call",
+    cancel: "Cancel",
+    invalidEmail: "Enter a valid email address.",
+    consentRequired: "Tick the box so we can open the call.",
+    useText: "You can keep asking by text chat below, or",
+    bookDemo: "book a demo",
+    issues: {
+      LIVE_CALL_MONTHLY_LIMIT: "This month's live calls are all used up.",
+      LIVE_CALL_DAILY_LIMIT: "Today's live calls are all used up.",
+      LIVE_CALL_EMAIL_LIMIT: "This email has used today's live calls.",
+      LIVE_CALL_IP_LIMIT: "This device has used today's live calls.",
+      LIVE_CALL_BUSY: "The tutor is on another live call right now. Try again in a few minutes, or keep asking by text chat below.",
+      endedTimeLimit: "The live call ended after {minutes} minutes.",
+      endedIdle: "The live call ended after {seconds} seconds without a question. Turn the avatar on to start again.",
+      invalidLead: "Check your email and try again.",
+      unavailable: "The live avatar isn't available right now. You can still chat by text.",
+      connectFailed: "Couldn't connect to the avatar. You can still chat by text.",
+      connectionLost: "Lost the connection to the avatar. You can still chat by text.",
+    },
+  },
 };
 
 export const connects = {

@@ -12,6 +12,7 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { createEnaraRouter } from "./routes/enara.js";
 import { createRetrievalEngine } from "./retrieval/hybridRetrieval.js";
 import { buildKnowledgeBase } from "./knowledge/buildKnowledgeBase.js";
+import { createLiveCallGate } from "./services/liveCallGate.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -45,16 +46,35 @@ async function rebuildKnowledgeBaseAndReload() {
   return result;
 }
 
-// Called before handling any request. On a long-running local server this
-// resolves once at startup; on a serverless cold start it resolves on the
-// first invocation and is a no-op (already-resolved promise) afterward.
+// Called before handling any request. On the long-running server (what
+// production runs) this resolves once at startup; under the optional
+// serverless wrapper it resolves on the first invocation instead.
 export function ensureReady() {
   if (!readyPromise) readyPromise = loadRetrievalEngine();
   return readyPromise;
 }
 
+const serverRoot = path.resolve(__dirname, "..");
+const liveCallGate = createLiveCallGate({
+  countersPath: path.resolve(serverRoot, env.liveCall.countersPath),
+  leadsPath: path.resolve(serverRoot, env.liveCall.leadsPath),
+  monthlyCap: env.liveCall.monthlyCap,
+  dailyCap: env.liveCall.dailyCap,
+  perEmailCap: env.liveCall.perEmailCap,
+  perIpCap: env.liveCall.perIpCap,
+  // Anam allows one live session at a time; a call holds the slot until the
+  // browser reports it ended, or at most its max length plus time to connect.
+  busyHoldSeconds: env.liveCall.maxSeconds + 60,
+  // Keys the IP/email hashes with an existing server secret (no new one);
+  // rotating the admin token only resets that day's per-IP/email counts.
+  hashKey: env.adminToken,
+});
+
 const app = express();
 app.disable("x-powered-by");
+// Behind Caddy: without this every visitor shares Caddy's IP, which would
+// make the per-IP caps (and the chat rate limit) apply to everyone at once.
+app.set("trust proxy", env.trustProxy);
 app.use(helmet());
 app.use(
   cors({
@@ -76,12 +96,21 @@ const chatLimiter = rateLimit({
 
 app.use("/api/enara/chat", chatLimiter);
 app.use("/api/enara/retrieve", chatLimiter);
+app.use(
+  "/api/enara/avatar/session",
+  rateLimit({ windowMs: 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false, message: { error: { code: "RATE_LIMITED", message: "Too many requests. Please slow down." } } })
+);
+app.use(
+  "/api/enara/admin",
+  rateLimit({ windowMs: 15 * 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false, message: { error: { code: "RATE_LIMITED", message: "Too many requests. Please slow down." } } })
+);
 
 app.use(
   "/api/enara",
   createEnaraRouter({
     getRetrievalEngine: () => retrievalEngine,
     rebuildKnowledgeBase: rebuildKnowledgeBaseAndReload,
+    liveCallGate,
   })
 );
 

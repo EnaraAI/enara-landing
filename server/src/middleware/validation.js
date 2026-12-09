@@ -13,8 +13,18 @@ export const retrieveRequestSchema = z.object({
   topK: z.number().int().min(1).max(10).optional(),
 });
 
+// A live avatar call is only opened for a visitor who left an email and
+// agreed to be contacted; the browser form is a convenience, this is the gate.
 export const avatarSessionRequestSchema = z.object({
-  clientSessionId: z.string().min(1).max(128),
+  clientSessionId: z.string().min(1).max(128).optional(),
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+  org: z.string().trim().max(200).optional().default(""),
+  consent: z.literal(true),
+  language: z.enum(["en", "ar"]).optional().default("en"),
+});
+
+export const avatarSessionEndSchema = z.object({
+  callId: z.string().regex(/^[0-9a-f]{32}$/),
 });
 
 export function validateBody(schema) {

@@ -108,17 +108,47 @@ function getClientSessionId() {
   }
 }
 
+// Client-side fallbacks; the server sends the real values with each session.
+const DEFAULT_MAX_CALL_SECONDS = 180;
+const DEFAULT_IDLE_SECONDS = 30;
+
+export const LIVE_CALL_LIMIT_CODES = [
+  "LIVE_CALL_MONTHLY_LIMIT",
+  "LIVE_CALL_DAILY_LIMIT",
+  "LIVE_CALL_EMAIL_LIMIT",
+  "LIVE_CALL_IP_LIMIT",
+];
+export const LIVE_CALL_BUSY = "LIVE_CALL_BUSY";
+
+// Tells the server this tab's call is over so the single live slot frees for
+// the next visitor. keepalive lets it finish even while the page unloads.
+function reportCallEnded(callId) {
+  if (!callId) return;
+  fetch(`${ENARA_API_BASE}/avatar/session/end`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ callId }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 /**
  * Manages the Anam avatar session lifecycle on demand. Unlike a chat text
  * exchange (free, hits only our own backend + retrieval), an Anam session
  * is a live, billed WebRTC connection — so this hook never connects on
- * mount. A caller must explicitly call `connect()` (e.g. the user turning
- * on the avatar/voice toggle), and `disconnect()` tears the session down
- * immediately so cost doesn't accrue for a widget nobody is looking at.
+ * mount. A caller must explicitly call `connect(lead)` with the visitor's
+ * email details (the server refuses a session without them and enforces
+ * the caps), and `disconnect()` tears the session down immediately.
+ * A call also ends on its own after maxCallSeconds, or after idleSeconds
+ * with no question asked and nothing being said (see noteActivity()).
+ *
+ * `issue` explains a non-live state for the UI to word in its own language:
+ * unavailable | connectFailed | connectionLost | invalidLead | LIVE_CALL_BUSY
+ * | one of LIVE_CALL_LIMIT_CODES | endedTimeLimit | endedIdle.
  */
 export function useAnamAvatar(videoElementId) {
-  const [state, setState] = useState("disconnected"); // disconnected | connecting | connected | error | unavailable
-  const [errorMessage, setErrorMessage] = useState(null);
+  const [state, setState] = useState("disconnected"); // disconnected | connecting | connected | error | unavailable | limited | busy
+  const [issue, setIssue] = useState(null);
   const clientSessionIdRef = useRef(getClientSessionId());
   const clientRef = useRef(null);
   const connectingRef = useRef(false);
@@ -127,61 +157,125 @@ export function useAnamAvatar(videoElementId) {
   // as an error (and clears clientRef so the toggle can retry) instead of
   // silently reverting to a quiet "off" that looks like nothing happened.
   const intentionalDisconnectRef = useRef(false);
+  const limitsRef = useRef({ maxCallSeconds: DEFAULT_MAX_CALL_SECONDS, idleSeconds: DEFAULT_IDLE_SECONDS });
+  const callIdRef = useRef(null);
+  const maxTimerRef = useRef(null);
+  const idleTimerRef = useRef(null);
+  const speakingRef = useRef(0);
 
-  const connect = useCallback(async () => {
+  const clearTimers = useCallback(() => {
+    clearTimeout(maxTimerRef.current);
+    clearTimeout(idleTimerRef.current);
+    maxTimerRef.current = null;
+    idleTimerRef.current = null;
+  }, []);
+
+  const endCall = useCallback(() => {
+    reportCallEnded(callIdRef.current);
+    callIdRef.current = null;
+  }, []);
+
+  const disconnect = useCallback((reason) => {
+    intentionalDisconnectRef.current = true;
+    clearTimers();
+    endCall();
+    speakingRef.current = 0;
+    clientRef.current?.stopStreaming?.();
+    clientRef.current = null;
+    cachedSpeechSetup = null; // the Azure token (10min TTL) shouldn't outlive the session it was warmed for
+    setState("disconnected");
+    setIssue(typeof reason === "string" ? reason : null);
+  }, [clearTimers, endCall]);
+
+  // Restarts the idle countdown. Called when the visitor asks or types and
+  // around everything the avatar says, so a long answer never counts as idle.
+  const noteActivity = useCallback(() => {
+    if (!clientRef.current) return;
+    clearTimeout(idleTimerRef.current);
+    idleTimerRef.current = setTimeout(() => {
+      if (speakingRef.current > 0) return noteActivity();
+      disconnect("endedIdle");
+    }, limitsRef.current.idleSeconds * 1000);
+  }, [disconnect]);
+
+  const connect = useCallback(async (lead) => {
     if (connectingRef.current || clientRef.current) return;
     connectingRef.current = true;
     intentionalDisconnectRef.current = false;
     setState("connecting");
-    setErrorMessage(null);
+    setIssue(null);
 
     try {
       const response = await fetch(`${ENARA_API_BASE}/avatar/session`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ clientSessionId: clientSessionIdRef.current }),
+        body: JSON.stringify({ clientSessionId: clientSessionIdRef.current, ...lead }),
       });
 
       if (response.status === 503) {
         setState("unavailable");
-        setErrorMessage("The avatar isn't configured in this environment yet.");
+        setIssue("unavailable");
         return;
+      }
+      if (response.status === 429 || response.status === 400) {
+        const code = await response.json().then((b) => b?.error?.code, () => null);
+        if (code === LIVE_CALL_BUSY) {
+          setState("busy");
+          setIssue(code);
+          return;
+        }
+        if (LIVE_CALL_LIMIT_CODES.includes(code)) {
+          setState("limited");
+          setIssue(code);
+          return;
+        }
+        if (response.status === 400) {
+          setState("error");
+          setIssue("invalidLead");
+          return;
+        }
       }
       if (!response.ok) throw new Error(`Session request failed with status ${response.status}`);
 
-      const { sessionToken } = await response.json();
+      const { sessionToken, callId, maxCallSeconds, idleSeconds } = await response.json();
+      callIdRef.current = callId || null;
+      limitsRef.current = {
+        maxCallSeconds: maxCallSeconds || DEFAULT_MAX_CALL_SECONDS,
+        idleSeconds: idleSeconds || DEFAULT_IDLE_SECONDS,
+      };
       const client = createClient(sessionToken, { disableInputAudio: true });
       clientRef.current = client;
 
-      client.addListener(AnamEvent.CONNECTION_ESTABLISHED, () => setState("connected"));
+      client.addListener(AnamEvent.CONNECTION_ESTABLISHED, () => {
+        setState("connected");
+        // The server also tells Anam to end the session at this length.
+        clearTimeout(maxTimerRef.current);
+        maxTimerRef.current = setTimeout(() => disconnect("endedTimeLimit"), limitsRef.current.maxCallSeconds * 1000);
+        noteActivity();
+      });
+      // Fires as the avatar's speech streams, so a long answer keeps the call alive.
+      client.addListener(AnamEvent.MESSAGE_STREAM_EVENT_RECEIVED, () => noteActivity());
       client.addListener(AnamEvent.CONNECTION_CLOSED, () => {
         clientRef.current = null;
-        if (intentionalDisconnectRef.current) {
-          setState("disconnected");
-        } else {
-          setState("error");
-          setErrorMessage("Lost the connection to the avatar. You can still chat by text.");
-        }
+        clearTimers();
+        endCall();
+        if (intentionalDisconnectRef.current) return;
+        setState("error");
+        setIssue("connectionLost");
       });
 
       await client.streamToVideoElement(videoElementId);
       prewarmSpeechSetup();
     } catch {
+      clearTimers();
+      endCall();
       setState("error");
-      setErrorMessage("Couldn't connect to the avatar. You can still chat by text.");
+      setIssue("connectFailed");
       clientRef.current = null;
     } finally {
       connectingRef.current = false;
     }
-  }, [videoElementId]);
-
-  const disconnect = useCallback(() => {
-    intentionalDisconnectRef.current = true;
-    clientRef.current?.stopStreaming?.();
-    clientRef.current = null;
-    cachedSpeechSetup = null; // the Azure token (10min TTL) shouldn't outlive the session it was warmed for
-    setState("disconnected");
-  }, []);
+  }, [videoElementId, disconnect, noteActivity, clearTimers, endCall]);
 
   // `speech` (optional {language, voice}) selects Azure passthrough so the
   // avatar's lips sync to the real Azure audio; without it, or if Azure
@@ -190,24 +284,43 @@ export function useAnamAvatar(videoElementId) {
   const talk = useCallback(async (text, speech) => {
     if (!clientRef.current || state !== "connected" || !text) return;
     const client = clientRef.current;
-
-    if (speech?.language && speech?.voice) {
-      try {
-        await speakThroughAzure(client, text, speech);
-        return;
-      } catch {
-        // Azure unavailable/failed — fall through to Anam's own voice below.
-      }
-    }
+    speakingRef.current += 1;
+    noteActivity();
 
     try {
-      await client.talk(text);
-    } catch {
-      // Non-fatal: the text answer is already on screen either way.
+      if (speech?.language && speech?.voice) {
+        try {
+          await speakThroughAzure(client, text, speech);
+          return;
+        } catch {
+          // Azure unavailable/failed — fall through to Anam's own voice below.
+        }
+      }
+
+      try {
+        await client.talk(text);
+      } catch {
+        // Non-fatal: the text answer is already on screen either way.
+      }
+    } finally {
+      // talk() resolves once the text is handed over, not when the avatar is
+      // done saying it, so hold the "speaking" flag for a rough spoken length.
+      const estimatedSpeechMs = Math.min(60_000, text.length * 70);
+      setTimeout(() => {
+        speakingRef.current = Math.max(0, speakingRef.current - 1);
+        noteActivity();
+      }, estimatedSpeechMs);
     }
-  }, [state]);
+  }, [state, noteActivity]);
 
-  useEffect(() => disconnect, [disconnect]);
+  // Closing or leaving the tab mid-call frees the live slot right away.
+  useEffect(() => {
+    const onPageHide = () => endCall();
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
+  }, [endCall]);
 
-  return { state, errorMessage, connect, disconnect, talk };
+  useEffect(() => () => disconnect(), [disconnect]);
+
+  return { state, issue, connect, disconnect, talk, noteActivity };
 }
