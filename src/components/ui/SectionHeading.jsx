@@ -1,3 +1,5 @@
+import Highlight from "./Highlight.jsx";
+
 export default function SectionHeading({
   eyebrow,
   heading,
@@ -22,7 +24,7 @@ export default function SectionHeading({
           onDark ? "text-white" : "text-ink"
         } max-w-2xl`}
       >
-        {heading}
+        <Highlight onDark={onDark}>{heading}</Highlight>
       </h2>
       {body && (
         <p className={`max-w-2xl text-base leading-relaxed sm:text-lg ${onDark ? "text-white/75" : "text-slate-600"}`}>

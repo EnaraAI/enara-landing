@@ -4,6 +4,7 @@ import Container from "../components/ui/Container.jsx";
 import Button from "../components/ui/Button.jsx";
 import { Link } from "../router.jsx";
 import { PLATFORM_DEMO_URL } from "../config/platform.js";
+import Highlight from "../components/ui/Highlight.jsx";
 
 // The demo request opens the visitor's email app with the form filled in.
 // There is no lead endpoint yet; when one exists, post the same fields to it.
@@ -86,7 +87,7 @@ export default function DemoPage() {
       <Container>
         <p className="text-base font-semibold text-primary sm:text-lg">Book a demo</p>
         <h1 className="mt-5 max-w-4xl text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl">
-          See Enara with your own curriculum.
+          <Highlight>See Enara with your own curriculum.</Highlight>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
           Tell us a little about your school and we&rsquo;ll set up a walkthrough with your subjects in mind.

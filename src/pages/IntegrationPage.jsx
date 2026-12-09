@@ -3,6 +3,7 @@ import Container from "../components/ui/Container.jsx";
 import Button from "../components/ui/Button.jsx";
 import { Link } from "../router.jsx";
 import { integration as page } from "../data/integration.js";
+import Highlight from "../components/ui/Highlight.jsx";
 
 // The technical integration summary (/integration). Content lives in
 // src/data/integration.js; only shipped features are stated as live.
@@ -58,7 +59,7 @@ export default function IntegrationPage() {
         <Container>
           <div className="max-w-3xl">
             <Eyebrow>{page.eyebrow}</Eyebrow>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-6xl">{page.title}</h1>
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-6xl"><Highlight>{page.title}</Highlight></h1>
             <p className="mt-6 text-lg leading-relaxed text-muted sm:text-xl">{page.intro}</p>
           </div>
 

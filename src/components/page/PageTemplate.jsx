@@ -4,6 +4,7 @@ import Button from "../ui/Button.jsx";
 import Visual from "./Visual.jsx";
 import useReveal from "../../hooks/useReveal.js";
 import { Link } from "../../router.jsx";
+import Highlight from "../ui/Highlight.jsx";
 
 // Renders one content page from its entry in src/data/pages.js:
 // hero, then sections by kind, then a closing call to action.
@@ -61,7 +62,7 @@ export function PageHero({ hero }) {
               split ? "text-[2.5rem] sm:text-6xl lg:text-[4.25rem]" : "max-w-5xl text-[2.6rem] sm:text-7xl"
             }`}
           >
-            {hero.title}
+            <Highlight>{hero.title}</Highlight>
           </h1>
           <p className={`mt-6 text-lg leading-relaxed text-muted sm:text-xl ${split ? "max-w-xl" : "max-w-2xl"}`}>
             {hero.body}
@@ -82,7 +83,7 @@ function Feature({ s, flip }) {
         <div className={`flex min-w-0 flex-col gap-4 ${flip ? "lg:order-2" : ""}`}>
           {s.eyebrow && <Eyebrow>{s.eyebrow}</Eyebrow>}
           {s.tag && <Tag>{s.tag}</Tag>}
-          <h2 className="text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">{s.title}</h2>
+          <h2 className="text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl"><Highlight>{s.title}</Highlight></h2>
           <p className="max-w-xl text-lg leading-relaxed text-muted">{s.body}</p>
           {s.points && (
             <ul className="mt-2 flex flex-col gap-2.5">
@@ -117,7 +118,7 @@ function Grid({ s }) {
     <section id={s.id} ref={ref} className="scroll-mt-24 bg-white py-14 sm:py-20">
       <Container className={`reveal ${visible ? "is-visible" : ""}`}>
         {s.eyebrow && <Eyebrow>{s.eyebrow}</Eyebrow>}
-        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">{s.title}</h2>
+        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl"><Highlight>{s.title}</Highlight></h2>
         {s.body && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{s.body}</p>}
         <div className={`mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 ${cols}`}>
           {s.items.map((item, i) => (
@@ -151,7 +152,7 @@ function Steps({ s }) {
     <section id={s.id} ref={ref} className="scroll-mt-24 bg-white py-14 sm:py-20">
       <Container className="max-w-[1360px]">
         <div className={`reveal rounded-panel bg-mist px-6 py-14 sm:rounded-stage sm:px-12 sm:py-16 ${visible ? "is-visible" : ""}`}>
-          <h2 className="max-w-3xl text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">{s.title}</h2>
+          <h2 className="max-w-3xl text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl"><Highlight>{s.title}</Highlight></h2>
           {s.body && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{s.body}</p>}
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {s.steps.map((step, i) => (
@@ -177,7 +178,7 @@ function Statement({ s }) {
       <Container className={`reveal flex flex-col items-center text-center ${visible ? "is-visible" : ""}`}>
         {s.eyebrow && <Eyebrow>{s.eyebrow}</Eyebrow>}
         <h2 className="mt-4 max-w-4xl text-3xl font-extrabold leading-[1.08] tracking-[-0.035em] text-ink sm:text-5xl">
-          {s.title}
+          <Highlight>{s.title}</Highlight>
         </h2>
         {s.body && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{s.body}</p>}
         {s.link && (
@@ -199,7 +200,7 @@ function Faq({ s }) {
     <section id={s.id} className="scroll-mt-24 bg-white py-14 sm:py-20">
       <Container>
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">{s.title}</h2>
+          <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl"><Highlight>{s.title}</Highlight></h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
           {s.items.map((item) => (
             <details key={item.q} className="group py-5">
@@ -221,7 +222,7 @@ export function PageCta({ cta }) {
   return (
     <section className="bg-white pb-28 pt-12 sm:pb-36">
       <Container className="flex flex-col items-center text-center">
-        <h2 className="max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-ink sm:text-6xl">{cta.title}</h2>
+        <h2 className="max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-ink sm:text-6xl"><Highlight>{cta.title}</Highlight></h2>
         {cta.body && <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{cta.body}</p>}
         <Ctas primary={cta.primary} secondary={cta.secondary} center />
       </Container>
