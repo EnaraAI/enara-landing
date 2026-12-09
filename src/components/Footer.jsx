@@ -16,7 +16,7 @@ export default function Footer() {
               </h3>
               <a
                 href={item.href}
-                className="mt-3 inline-block break-words text-sm font-semibold text-white hover:text-skyfield"
+                className="mt-3 inline-block break-words text-sm font-semibold text-white hover:text-primary-100"
               >
                 {item.detail}
               </a>
@@ -26,14 +26,17 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
           <div className="flex items-center gap-3">
-            <img
-              src={logoMark}
-              alt="ENARA"
-              className="h-7 w-auto"
-              width={80}
-              height={28}
-              loading="lazy"
-            />
+            {/* The lockup sits in the middle of a 1200px square with wide padding: crop to it. */}
+            <span role="img" aria-label="Enara · إنارة" className="relative block h-7 w-[75px] overflow-hidden">
+              <img
+                src={logoMark}
+                alt=""
+                className="absolute left-[-32px] top-[-104px] h-[233px] w-[233px] max-w-none"
+                width={233}
+                height={233}
+                loading="lazy"
+              />
+            </span>
             <span className="text-sm text-white/50">
               © {new Date().getFullYear()} ENARA. All rights reserved.
             </span>

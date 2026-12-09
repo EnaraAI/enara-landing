@@ -1,12 +1,12 @@
 const base =
-  "inline-flex items-center justify-center gap-2 rounded font-semibold transition-all duration-200 min-h-[44px] px-6 py-3 text-[15px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 min-h-[44px] px-6 py-3 text-[15px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50 disabled:cursor-not-allowed";
 
 const variants = {
-  primary: "bg-primary text-white hover:bg-primary-dark shadow-elevated hover:-translate-y-0.5",
+  primary: "bg-primary text-white hover:bg-primary-dark",
   secondary:
     "bg-white text-primary border border-primary/20 hover:border-primary hover:bg-primary-50",
   ghost: "text-primary hover:bg-primary-50",
-  onDark: "bg-white text-primary hover:bg-skyfield",
+  onDark: "bg-white text-primary hover:bg-primary-50",
   onDarkGhost: "border border-white/30 text-white hover:bg-white/10",
 };
 

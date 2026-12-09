@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import Button from "./ui/Button.jsx";
 import { nav } from "../data/content.js";
@@ -47,41 +47,42 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white md:bg-white/85 md:backdrop-blur-xl">
-      <Container className="flex h-20 items-center justify-between">
-        <a href="#top" className="flex items-center gap-3">
+    <header className="fixed inset-x-0 top-0 z-50 bg-white md:bg-white/80 md:backdrop-blur-xl">
+      <Container className="flex h-16 items-center justify-between gap-6">
+        <a href="#top" className="flex items-center gap-2.5">
           <img
             src={logoBadge}
-            alt="ENARA logo"
-            className="h-9 w-9 rounded object-cover"
-            width={36}
-            height={36}
+            alt=""
+            className="h-8 w-8 rounded-lg object-cover"
+            width={32}
+            height={32}
           />
-          <span className="text-xl font-bold tracking-tight text-primary">ENARA</span>
+          <span className="text-lg font-bold tracking-[0.06em] text-ink">ENARA</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {nav.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold text-slate-600 transition-colors hover:text-primary"
+              className="text-sm text-muted transition-colors hover:text-ink"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <Button href="#contact" variant="ghost" className="whitespace-nowrap">
-            {nav.secondaryCta}
-          </Button>
-          <Button href={PLATFORM_DEMO_URL} variant="secondary" className="whitespace-nowrap">
-            {nav.tryDemoCta}
-          </Button>
-          <Button href={PLATFORM_LOGIN_URL} variant="primary" className="whitespace-nowrap">
-            Log in
-          </Button>
+        <div className="hidden items-center gap-6 md:flex">
+          <a href={PLATFORM_LOGIN_URL} className="text-sm text-muted transition-colors hover:text-ink">
+            {nav.loginCta}
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-0.5 whitespace-nowrap text-sm font-semibold text-primary hover:text-primary-dark"
+          >
+            {nav.demoCta}
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
 
         <button
@@ -101,7 +102,7 @@ export default function Nav() {
         <div
           id="mobile-menu"
           ref={panelRef}
-          className="fixed inset-0 top-20 z-40 bg-white md:hidden"
+          className="fixed inset-0 top-16 z-40 bg-white md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
@@ -112,20 +113,20 @@ export default function Nav() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded px-3 py-4 text-lg font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary"
+                className="rounded-xl px-3 py-4 text-2xl font-semibold tracking-tight text-ink hover:bg-primary-50"
               >
                 {link.label}
               </a>
             ))}
             <div className="mt-6 flex flex-col gap-3">
-              <Button href="#contact" variant="secondary" onClick={() => setOpen(false)}>
-                {nav.secondaryCta}
+              <Button href="#contact" variant="primary" onClick={() => setOpen(false)}>
+                {nav.demoCta}
               </Button>
               <Button href={PLATFORM_DEMO_URL} variant="secondary" onClick={() => setOpen(false)}>
                 {nav.tryDemoCta}
               </Button>
-              <Button href={PLATFORM_LOGIN_URL} variant="primary" onClick={() => setOpen(false)}>
-                Log in
+              <Button href={PLATFORM_LOGIN_URL} variant="ghost" onClick={() => setOpen(false)}>
+                {nav.loginCta}
               </Button>
             </div>
           </Container>

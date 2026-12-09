@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
-import TrustedBy from "./components/TrustedBy.jsx";
-import Challenge from "./components/Challenge.jsx";
-import Delivers from "./components/Delivers.jsx";
-import Capabilities from "./components/Capabilities.jsx";
-import HowItWorks from "./components/HowItWorks.jsx";
+import TutorShowcase from "./components/TutorShowcase.jsx";
+import Pillars from "./components/Pillars.jsx";
+import Mastery from "./components/Mastery.jsx";
 import AvatarExperience from "./components/AvatarExperience.jsx";
-import InstitutionTrust from "./components/InstitutionTrust.jsx";
-import LearningCenters from "./components/LearningCenters.jsx";
+import Audiences from "./components/Audiences.jsx";
+import Connects from "./components/Connects.jsx";
 import FinalCta from "./components/FinalCta.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -58,14 +56,12 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <TrustedBy />
-        <Challenge />
-        <Delivers />
-        <Capabilities />
-        <HowItWorks />
+        <TutorShowcase />
+        <Pillars />
+        <Mastery />
         <AvatarExperience />
-        <InstitutionTrust />
-        <LearningCenters />
+        <Audiences />
+        <Connects />
         <FinalCta />
       </main>
       <Footer />

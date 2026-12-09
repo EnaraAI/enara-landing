@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2, Mic, MicOff, Send, Volume2, VolumeX } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import SectionHeading from "./ui/SectionHeading.jsx";
-import Aperture from "./ui/Aperture.jsx";
 import { avatarSection } from "../data/content.js";
 import AvatarStage from "../enara-chat/components/AvatarStage.jsx";
 import { useEnaraChat } from "../enara-chat/hooks/useEnaraChat.js";
@@ -113,9 +112,9 @@ export default function AvatarExperience() {
   }
 
   return (
-    <section id="avatar" className="relative overflow-hidden bg-ink py-20 sm:py-28">
-      <Aperture className="pointer-events-none absolute -left-32 top-10 h-[500px] w-[500px] text-white" opacity={0.04} />
-      <Container className="relative">
+    <section id="avatar" className="scroll-mt-20 bg-white pb-24 sm:pb-32">
+      <Container className="max-w-[1360px]">
+        <div className="rounded-panel bg-navy px-5 py-14 sm:rounded-stage sm:px-12 sm:py-20">
         <SectionHeading eyebrow={avatarSection.eyebrow} heading={avatarSection.heading} body={avatarSection.body} onDark />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-8">
@@ -248,7 +247,7 @@ export default function AvatarExperience() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Type your question…"
-                    className="min-h-[44px] flex-1 rounded border border-white/15 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                    className="min-h-[44px] min-w-0 flex-1 rounded border border-white/15 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                   />
                   <button
                     type="submit"
@@ -262,6 +261,7 @@ export default function AvatarExperience() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </Container>
     </section>

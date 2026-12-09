@@ -11,7 +11,7 @@ export default function SectionHeading({
       {eyebrow && (
         <span
           className={`font-mono text-xs font-semibold uppercase tracking-[0.14em] ${
-            onDark ? "text-skyfield" : "text-primary"
+            onDark ? "text-primary-100" : "text-primary"
           }`}
         >
           {eyebrow}
