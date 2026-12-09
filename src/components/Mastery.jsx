@@ -2,10 +2,11 @@ import { ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import { Link } from "../router.jsx";
 import useReveal from "../hooks/useReveal.js";
-import { mastery } from "../data/content.js";
+import { useContent } from "../data/index.js";
 import Highlight from "./ui/Highlight.jsx";
 
 export default function Mastery() {
+  const { mastery } = useContent();
   const { ref, visible } = useReveal();
 
   return (
@@ -30,7 +31,7 @@ export default function Mastery() {
             </Link>
           </div>
 
-          <figure className="w-full max-w-3xl rounded-3xl bg-white p-6 text-left shadow-float sm:p-8">
+          <figure className="w-full max-w-3xl rounded-3xl bg-white p-6 text-start shadow-float sm:p-8">
             <figcaption className="flex items-center justify-between text-[15px]">
               <strong className="text-ink">{mastery.student}</strong>
               <span className="text-sm text-slate-400">{mastery.sampleLabel}</span>

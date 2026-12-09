@@ -1,17 +1,19 @@
 import { ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import Button from "./ui/Button.jsx";
-import { hero } from "../data/content.js";
+import { useContent } from "../data/index.js";
 import { Link } from "../router.jsx";
 import Highlight from "./ui/Highlight.jsx";
 
 export default function Hero() {
+  const { hero, lang } = useContent();
   return (
     <section id="top" className="bg-white pb-14 pt-32 sm:pb-16 sm:pt-40">
       <Container className="flex flex-col items-center text-center">
         <p className="text-base font-semibold text-primary sm:text-lg">
           {hero.eyebrow} ·{" "}
-          <span lang="ar" className="font-arabic">
+          {/* The second name is always in the other script: إنارة on the English site, Enara on the Arabic one. */}
+          <span lang={lang === "ar" ? "en" : "ar"} className={lang === "ar" ? "font-sans" : "font-arabic"}>
             {hero.eyebrowArabic}
           </span>
         </p>

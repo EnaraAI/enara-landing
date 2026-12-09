@@ -71,3 +71,37 @@ body {
     transition: none;
   }
 }
+
+/* Arabic site (/ar): right-to-left, Arabic type. The display headings use a
+   tight negative letter-spacing that would break Arabic letter joining, so
+   spacing is reset; arrows that point "forward" are mirrored. */
+[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+}
+
+[dir="rtl"] * {
+  letter-spacing: normal !important;
+}
+
+[dir="rtl"] .lucide-chevron-right,
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-send {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: -9999px;
+  border-radius: 0 0 0 8px;
+}
+
+[dir="rtl"] .skip-link:focus {
+  right: 0;
+}
+
+/* Arabic letters have taller ascenders and deeper descenders than Latin, so
+   the tight display line-heights need more room. */
+[dir="rtl"] h1,
+[dir="rtl"] h2 {
+  line-height: 1.3 !important;
+}

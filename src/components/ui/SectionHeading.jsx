@@ -7,7 +7,7 @@ export default function SectionHeading({
   align = "left",
   onDark = false,
 }) {
-  const alignClass = align === "center" ? "text-center items-center" : "text-left items-start";
+  const alignClass = align === "center" ? "text-center items-center" : "text-start items-start";
   return (
     <div className={`flex flex-col gap-4 ${alignClass}`}>
       {eyebrow && (

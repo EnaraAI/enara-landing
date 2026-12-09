@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Globe, Menu, X } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import Button from "./ui/Button.jsx";
-import { nav } from "../data/content.js";
+import { useContent } from "../data/index.js";
 import { PLATFORM_DEMO_URL, PLATFORM_LOGIN_URL } from "../config/platform.js";
 import { Link } from "../router.jsx";
-import { useRouter } from "../routerContext.js";
+import { stripLang, useRouter } from "../routerContext.js";
 import logoBadge from "../assets/enara-logo-badge-light.png";
 
-function Dropdown({ group, open, onToggle, onClose, path }) {
+function Dropdown({ group, index, open, onToggle, onClose, path }) {
   const ref = useRef(null);
   const active = group.items.some((item) => item.to === path);
 
@@ -28,7 +28,7 @@ function Dropdown({ group, open, onToggle, onClose, path }) {
     };
   }, [open, onClose]);
 
-  const id = `menu-${group.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  const id = `menu-${index}`;
 
   return (
     <div ref={ref} className="relative">
@@ -68,18 +68,38 @@ function Dropdown({ group, open, onToggle, onClose, path }) {
   );
 }
 
+// Switches to the same page in the other language.
+function LanguageSwitch({ path, ui, className = "" }) {
+  return (
+    <Link
+      to={path}
+      lang={ui.switchLang}
+      hrefLang={ui.switchLang}
+      aria-label={ui.switchAria}
+      className={`inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-primary ${className}`}
+    >
+      <Globe className="h-4 w-4" aria-hidden="true" />
+      <span lang={ui.switchLang} className={ui.switchLang === "ar" ? "font-arabic" : "font-sans"}>
+        {ui.switchLabel}
+      </span>
+    </Link>
+  );
+}
+
 export default function Nav() {
-  const { path } = useRouter();
+  const { nav, ui } = useContent();
+  const { path: fullPath } = useRouter();
+  const path = stripLang(fullPath);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(null);
   const panelRef = useRef(null);
   const toggleRef = useRef(null);
 
-  // Close any open menu when the page changes.
+  // Close any open menu when the page or language changes.
   useEffect(() => {
     setOpen(false);
     setMenu(null);
-  }, [path]);
+  }, [fullPath]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -119,15 +139,16 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white md:bg-white/80 md:backdrop-blur-xl">
       <Container className="flex h-16 items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Enara home">
+        <Link to="/" className="flex items-center gap-2.5" aria-label={ui.homeAria}>
           <img src={logoBadge} alt="" className="h-8 w-8 rounded-lg object-cover" width={32} height={32} />
           <span className="text-lg font-bold tracking-[0.06em] text-ink">ENARA</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-          {nav.groups.map((group) => (
+        <nav aria-label={ui.primaryNav} className="hidden items-center gap-7 md:flex">
+          {nav.groups.map((group, i) => (
             <Dropdown
               key={group.label}
+              index={i}
               group={group}
               path={path}
               open={menu === group.label}
@@ -148,6 +169,7 @@ export default function Nav() {
         </nav>
 
         <div className="hidden items-center gap-6 md:flex">
+          <LanguageSwitch path={path} ui={ui} />
           <a href={PLATFORM_LOGIN_URL} className="text-sm text-muted transition-colors hover:text-ink">
             {nav.loginCta}
           </a>
@@ -160,17 +182,20 @@ export default function Nav() {
           </Link>
         </div>
 
+        <div className="flex items-center gap-1 md:hidden">
+        <LanguageSwitch path={path} ui={ui} className="min-h-[44px] px-2" />
         <button
           ref={toggleRef}
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded text-primary md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded text-primary"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? ui.closeMenu : ui.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
+        </div>
       </Container>
 
       {open && (
@@ -180,7 +205,7 @@ export default function Nav() {
           className="fixed inset-0 top-16 z-40 overflow-y-auto bg-white md:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-label={ui.mobileNav}
         >
           <Container className="flex flex-col gap-8 py-8">
             {nav.groups.map((group) => (

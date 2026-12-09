@@ -1,9 +1,10 @@
 import Container from "./ui/Container.jsx";
 import useReveal from "../hooks/useReveal.js";
-import { connects } from "../data/content.js";
+import { useContent } from "../data/index.js";
 import Highlight from "./ui/Highlight.jsx";
 
 export default function Connects() {
+  const { connects } = useContent();
   const { ref, visible } = useReveal();
 
   return (

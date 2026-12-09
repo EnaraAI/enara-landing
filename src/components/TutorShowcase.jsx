@@ -1,22 +1,26 @@
 import { Play } from "lucide-react";
 import Container from "./ui/Container.jsx";
-import { tutorShowcase } from "../data/content.js";
+import { useContent } from "../data/index.js";
 import avatarPhoto from "../assets/enara-avatar-tutor.jpg";
 import FractionBars from "./visuals/FractionBars.jsx";
 
 export default function TutorShowcase() {
+  const { tutorShowcase, ui, lang } = useContent();
   return (
-    <section aria-label="The Enara tutor in action" className="bg-white pb-24 sm:pb-32">
+    <section aria-label={ui.showcaseAria} className="bg-white pb-24 sm:pb-32">
       <Container className="max-w-[1360px]">
         <div className="relative overflow-hidden rounded-panel bg-gradient-to-b from-primary-50 to-primary-100/70 px-5 py-10 sm:rounded-stage sm:px-10 sm:py-16">
           <div className="grid items-center gap-6 lg:grid-cols-[1fr_minmax(0,440px)_1fr] lg:gap-10">
             <div className="order-2 lg:order-1 lg:justify-self-end">
-              <div className="max-w-xs rounded-3xl rounded-br-md bg-white px-5 py-4 shadow-float">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Student</p>
+              <div className="max-w-xs rounded-3xl rounded-ee-md bg-white px-5 py-4 shadow-float">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{ui.student}</p>
                 <p lang="ar" dir="rtl" className="mt-2 font-arabic text-xl leading-snug text-ink">
                   {tutorShowcase.question}
                 </p>
-                <p className="mt-1.5 text-sm text-muted">{tutorShowcase.questionTranslation}</p>
+                {/* On the Arabic site the question needs no English gloss. */}
+                {lang !== "ar" && (
+                  <p className="mt-1.5 text-sm text-muted">{tutorShowcase.questionTranslation}</p>
+                )}
               </div>
             </div>
 
@@ -29,9 +33,9 @@ export default function TutorShowcase() {
                   width={640}
                   height={800}
                 />
-                <span className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink">
+                <span className="absolute start-4 top-4 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink">
                   <span className="h-2 w-2 animate-pulseDot rounded-full bg-primary" aria-hidden="true" />
-                  Live call
+                  {ui.liveCall}
                 </span>
                 <a
                   href="#avatar"

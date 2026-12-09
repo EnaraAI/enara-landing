@@ -1,12 +1,13 @@
 import { ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import Button from "./ui/Button.jsx";
-import { finalCta } from "../data/content.js";
+import { useContent } from "../data/index.js";
 import { PLATFORM_DEMO_URL } from "../config/platform.js";
 import { Link } from "../router.jsx";
 import Highlight from "./ui/Highlight.jsx";
 
 export default function FinalCta() {
+  const { finalCta } = useContent();
   return (
     <section id="contact" className="bg-white pb-28 pt-8 sm:pb-36">
       <Container className="flex flex-col items-center text-center">

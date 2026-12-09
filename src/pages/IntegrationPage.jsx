@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Container from "../components/ui/Container.jsx";
 import Button from "../components/ui/Button.jsx";
 import { Link } from "../router.jsx";
-import { integration as page } from "../data/integration.js";
+import { useContent } from "../data/index.js";
 import Highlight from "../components/ui/Highlight.jsx";
 
 // The technical integration summary (/integration). Content lives in
@@ -12,8 +12,9 @@ function Eyebrow({ children }) {
   return <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">{children}</p>;
 }
 
-function Status({ status }) {
-  const live = status === "Live";
+function Status({ live }) {
+  const { ui } = useContent();
+  const status = live ? ui.integration.live : ui.integration.soon;
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] ${
@@ -37,7 +38,7 @@ function Block({ title, children }) {
 
 function Bullets({ items }) {
   return (
-    <ul className="flex list-disc flex-col gap-2.5 pl-5 marker:text-primary">
+    <ul className="flex list-disc flex-col gap-2.5 ps-5 marker:text-primary">
       {items.map((item) => (
         <li key={item} className="text-[16px] leading-relaxed text-slate-700">
           {item}
@@ -48,10 +49,12 @@ function Bullets({ items }) {
 }
 
 function Code({ children }) {
-  return <code className="rounded bg-mist px-1.5 py-0.5 font-mono text-[13px] text-ink">{children}</code>;
+  return <code dir="ltr" className="rounded bg-mist px-1.5 py-0.5 font-mono text-[13px] text-ink">{children}</code>;
 }
 
 export default function IntegrationPage() {
+  const { integration: page, ui } = useContent();
+  const t = ui.integration;
   const { api, moodle } = page;
   return (
     <>
@@ -68,7 +71,7 @@ export default function IntegrationPage() {
               <div key={o.name} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface-dim p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-xl font-bold tracking-tight text-ink">{o.name}</h2>
-                  <Status status={o.status} />
+                  <Status live={o.status === t.live} />
                 </div>
                 <p className="text-[16px] leading-relaxed text-slate-700">{o.body}</p>
               </div>
@@ -82,12 +85,12 @@ export default function IntegrationPage() {
           <div className="flex max-w-3xl flex-col gap-10">
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">Content API</h2>
-                <Status status="Live" />
+                <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.contentApi}</h2>
+                <Status live />
               </div>
               <p className="text-[16px] leading-relaxed text-slate-700">
-                Send every request with <Code>Authorization: Bearer &lt;api key&gt;</Code>. For the API address and
-                your course IDs, email{" "}
+                {t.authBefore} <Code>Authorization: Bearer &lt;api key&gt;</Code>
+                {t.authAfter}{" "}
                 <a href="mailto:partnerships@enara.app" className="font-semibold text-primary hover:text-primary-dark">
                   partnerships@enara.app
                 </a>
@@ -95,11 +98,11 @@ export default function IntegrationPage() {
               </p>
             </div>
 
-            <Block title="Access and keys">
+            <Block title={t.access}>
               <Bullets items={api.access} />
             </Block>
 
-            <Block title="Permissions">
+            <Block title={t.permissions}>
               <ul className="flex flex-col gap-2.5">
                 {api.permissions.map((p) => (
                   <li key={p.name} className="text-[16px] leading-relaxed text-slate-700">
@@ -109,39 +112,39 @@ export default function IntegrationPage() {
               </ul>
             </Block>
 
-            <Block title="Endpoints">
+            <Block title={t.endpoints}>
               <div className="flex flex-col gap-4">
                 {api.endpoints.map((e) => (
                   <div key={e.path} className="min-w-0 rounded-xl border border-line p-5">
-                    <p className="flex flex-wrap items-center gap-2 font-mono text-[14px] text-ink">
+                    <p dir="ltr" className="flex flex-wrap items-center gap-2 font-mono text-[14px] text-ink">
                       <span className="rounded bg-primary px-2 py-0.5 text-[12px] font-semibold text-white">{e.method}</span>
                       <span className="break-all">{e.path}</span>
                     </p>
                     <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{e.body}</p>
                     <p className="mt-2 text-sm text-muted">
-                      Permission: <Code>{e.permission}</Code>
+                      {t.permission} <Code>{e.permission}</Code>
                     </p>
                   </div>
                 ))}
               </div>
             </Block>
 
-            <Block title="Example">
-              <pre className="overflow-x-auto rounded-xl bg-navy p-5 font-mono text-[13px] leading-relaxed text-white/90">
+            <Block title={t.example}>
+              <pre dir="ltr" className="overflow-x-auto rounded-xl bg-navy p-5 font-mono text-[13px] leading-relaxed text-white/90">
                 <code>{api.example}</code>
               </pre>
             </Block>
 
-            <Block title="Files and limits">
+            <Block title={t.files}>
               <div className="overflow-x-auto rounded-xl border border-line">
-                <table className="w-full text-left text-[15px]">
+                <table className="w-full text-start text-[15px]">
                   <tbody>
                     {api.files.map((f) => (
                       <tr key={f.kind} className="border-b border-line last:border-0">
                         <th scope="row" className="w-32 bg-surface-dim px-4 py-3 font-semibold text-ink">
                           {f.kind}
                         </th>
-                        <td className="px-4 py-3 font-mono text-[13px] text-slate-700">{f.types}</td>
+                        <td dir="ltr" className="px-4 py-3 text-start font-mono text-[13px] text-slate-700">{f.types}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -150,7 +153,7 @@ export default function IntegrationPage() {
               <Bullets items={api.limits} />
             </Block>
 
-            <Block title="Errors">
+            <Block title={t.errors}>
               <ul className="flex flex-col gap-2.5">
                 {api.errors.map((e) => (
                   <li key={e.code} className="text-[16px] leading-relaxed text-slate-700">
@@ -167,8 +170,8 @@ export default function IntegrationPage() {
         <Container>
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">Moodle (LTI 1.3)</h2>
-              <Status status="Coming soon" />
+              <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.moodle}</h2>
+              <Status live={false} />
             </div>
             <p className="mt-4 text-[16px] leading-relaxed text-slate-700">{moodle.note}</p>
           </div>
@@ -186,16 +189,16 @@ export default function IntegrationPage() {
       <section className="bg-white py-16 sm:py-20">
         <Container>
           <div className="flex max-w-3xl flex-col gap-5">
-            <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">Security</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.security}</h2>
             <Bullets items={page.security} />
             <p className="text-[16px] leading-relaxed text-slate-700">
-              More in{" "}
+              {t.moreIn}{" "}
               <Link to="/trust" className="font-semibold text-primary hover:text-primary-dark">
-                Trust
+                {t.trust}
               </Link>{" "}
-              and our{" "}
+              {t.andOur}{" "}
               <Link to="/privacy" className="font-semibold text-primary hover:text-primary-dark">
-                Privacy Policy
+                {t.privacy}
               </Link>
               .
             </p>
@@ -203,8 +206,8 @@ export default function IntegrationPage() {
 
           <div className="mt-14 flex flex-col items-start gap-5 rounded-2xl bg-navy p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-white">Planning an integration?</h2>
-              <p className="mt-2 text-white/70">Tell us which systems your school uses and we'll walk you through it.</p>
+              <h2 className="text-2xl font-extrabold tracking-tight text-white">{t.ctaTitle}</h2>
+              <p className="mt-2 text-white/70">{t.ctaBody}</p>
             </div>
             <Button
               as="a"
@@ -212,7 +215,7 @@ export default function IntegrationPage() {
               variant="onDark"
               className="shrink-0 px-6 py-3 text-[16px]"
             >
-              Email partnerships@enara.app
+              {t.ctaButton}
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
