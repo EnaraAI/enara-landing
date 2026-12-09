@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useId, useImperativeHandle } from "react";
 import { Loader2, Video, VideoOff, WifiOff } from "lucide-react";
-import avatarPhoto from "../../assets/enara-avatar-tutor.jpg";
+// Our teacher: the same person as the custom Anam avatar that connects.
+import avatarPhoto from "../../assets/enara-tutor-intro.jpg";
 import { useAnamAvatar } from "../hooks/useAnamAvatar.js";
 import { useContent } from "../../data/index.js";
 
@@ -37,9 +38,9 @@ const AvatarStage = forwardRef(function AvatarStage({ onTurnOn, onStatus }, ref)
       <img
         src={avatarPhoto}
         alt={labels.alt}
-        className={`h-full w-full object-cover opacity-90 transition-opacity ${state === "connected" ? "opacity-0" : "opacity-90"}`}
-        width={400}
-        height={400}
+        className={`h-full w-full object-cover object-[50%_18%] opacity-90 transition-opacity ${state === "connected" ? "opacity-0" : "opacity-90"}`}
+        width={640}
+        height={800}
       />
       <video
         id={videoElementId}
