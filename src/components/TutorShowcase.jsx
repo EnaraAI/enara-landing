@@ -6,7 +6,7 @@ import avatarPhoto from "../assets/enara-tutor-intro.jpg";
 import logoBadge from "../assets/enara-logo-badge-light.png";
 import FractionBars from "./visuals/FractionBars.jsx";
 
-const INTRO_VIDEO = "/media/enara-intro.mp4";
+const INTRO_VIDEO = "/media/enara-intro-v3.mp4";
 const INTRO_POSTER = "/media/enara-intro-poster.jpg";
 
 function IntroVideoDialog({ onClose, label, closeLabel }) {
