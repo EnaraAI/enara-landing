@@ -7,55 +7,48 @@ import DemoPage from "./pages/DemoPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import LegalPage from "./pages/LegalPage.jsx";
 import IntegrationPage from "./pages/IntegrationPage.jsx";
-import { integration } from "./data/integration.js";
-import { legalPages } from "./data/legal.js";
-import { pages } from "./data/pages.js";
+import { contentFor } from "./data/index.js";
 import { RouterProvider } from "./router.jsx";
-import { useRouter } from "./routerContext.js";
+import { langOf, stripLang, useLang, useRouter } from "./routerContext.js";
 
-const HOME_TITLE = "Enara · The self-evolving learning ecosystem for MENA";
-const HOME_DESCRIPTION =
-  "Enara is the first self-evolving learning ecosystem for MENA: a live avatar tutor in Arabic and English, evidence of mastery for teachers, and tools for schools, centres, parents and students.";
+// Every page exists in English at its path and in Arabic under /ar.
+function resolve(fullPath) {
+  const lang = langOf(fullPath);
+  const path = stripLang(fullPath);
+  const { pages, legalPages, integration, ui } = contentFor(lang);
+  const suffix = ui.titleSuffix;
 
-const fixedPages = {
-  "/": { render: () => <HomePage />, title: HOME_TITLE, description: HOME_DESCRIPTION },
-  "/demo": {
-    render: () => <DemoPage />,
-    title: "Book a demo · Enara",
-    description: "See Enara with your own curriculum. Book a guided walkthrough for your school, centre or academy.",
-  },
-  "/integration": {
-    render: () => <IntegrationPage />,
-    title: `${integration.metaTitle} · Enara`,
-    description: integration.description,
-  },
-};
-
-function resolve(path) {
-  if (fixedPages[path]) return fixedPages[path];
+  if (path === "/") return { render: () => <HomePage />, title: ui.homeTitle, description: ui.homeDescription };
+  if (path === "/demo") return { render: () => <DemoPage />, title: ui.demoTitle + suffix, description: ui.demoDescription };
+  if (path === "/integration") {
+    return { render: () => <IntegrationPage />, title: integration.metaTitle + suffix, description: integration.description };
+  }
   const page = pages[path];
   if (page) {
-    return {
-      render: () => <PageTemplate page={page} />,
-      title: `${page.metaTitle} · Enara`,
-      description: page.description,
-    };
+    return { render: () => <PageTemplate page={page} />, title: page.metaTitle + suffix, description: page.description };
   }
   const legal = legalPages[path];
   if (legal) {
-    return { render: () => <LegalPage page={legal} />, title: `${legal.metaTitle} · Enara`, description: legal.description };
+    return { render: () => <LegalPage page={legal} />, title: legal.metaTitle + suffix, description: legal.description };
   }
-  return { render: () => <NotFoundPage />, title: "Page not found · Enara", description: HOME_DESCRIPTION };
+  return { render: () => <NotFoundPage />, title: ui.notFoundTitle + suffix, description: ui.homeDescription };
 }
 
 function Routes() {
   const { path } = useRouter();
   const { render, title, description } = resolve(path);
 
+  const lang = langOf(path);
+
   useEffect(() => {
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
   }, [title, description]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
 
   return (
     <main id="main" key={path}>
@@ -79,13 +72,23 @@ function getCourseRedirectTarget() {
 }
 
 function CourseRedirectLoader() {
+  const { ui } = contentFor(langOf(window.location.pathname));
   return (
     <div className="flex min-h-screen items-center justify-center bg-white">
       <div className="flex flex-col items-center gap-4">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
-        <p className="text-sm font-medium text-slate-500">Opening your course…</p>
+        <p className="text-sm font-medium text-slate-500">{ui.openingCourse}</p>
       </div>
     </div>
+  );
+}
+
+function SkipLink() {
+  const { ui } = contentFor(useLang());
+  return (
+    <a href="#main" className="skip-link">
+      {ui.skip}
+    </a>
   );
 }
 
@@ -104,9 +107,7 @@ export default function App() {
 
   return (
     <RouterProvider>
-      <a href="#main" className="skip-link">
-        Skip to main content
-      </a>
+      <SkipLink />
       <Nav />
       <Routes />
       <Footer />

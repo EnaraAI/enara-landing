@@ -1,24 +1,23 @@
 import { ArrowDown, ArrowRight, Check, RotateCcw, User } from "lucide-react";
 import FractionBars from "../visuals/FractionBars.jsx";
 import avatarPhoto from "../../assets/enara-avatar-tutor.jpg";
+import { useContent } from "../../data/index.js";
 
 // Product close-ups for the content pages. Each one is drawn from data in
 // src/data/pages.js. Anything showing student data is marked "Sample".
 
-const speakers = {
-  student: "Student",
-  tutor: "Tutor",
-  you: "You",
-  enara: "Enara",
-};
+function useVisualText() {
+  return useContent().ui.visual;
+}
 
 function Frame({ title, sample, children, className = "" }) {
+  const t = useVisualText();
   return (
-    <figure className={`w-full rounded-3xl bg-white p-5 text-left shadow-float sm:p-7 ${className}`}>
+    <figure className={`w-full rounded-3xl bg-white p-5 text-start shadow-float sm:p-7 ${className}`}>
       {(title || sample) && (
         <figcaption className="mb-5 flex items-center justify-between gap-4 text-[15px]">
           <strong className="text-ink">{title}</strong>
-          {sample && <span className="text-sm text-slate-400">Sample</span>}
+          {sample && <span className="text-sm text-slate-400">{t.sample}</span>}
         </figcaption>
       )}
       {children}
@@ -27,6 +26,7 @@ function Frame({ title, sample, children, className = "" }) {
 }
 
 function Chat({ v }) {
+  const { speakers } = useVisualText();
   return (
     <Frame title={v.title} sample={v.sample}>
       <ul className="flex flex-col gap-3">
@@ -37,7 +37,7 @@ function Chat({ v }) {
             <li key={i} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[88%] rounded-2xl px-4 py-3 ${
-                  mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-mist text-ink"
+                  mine ? "rounded-ee-md bg-primary text-white" : "rounded-es-md bg-mist text-ink"
                 }`}
               >
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] opacity-70">
@@ -101,11 +101,11 @@ function Table({ v }) {
   return (
     <Frame title={v.title} sample={v.sample}>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[320px] text-left text-[14px]">
+        <table className="w-full min-w-[320px] text-start text-[14px]">
           <thead>
             <tr className="border-b border-line text-muted">
               {v.columns.map((c) => (
-                <th key={c} scope="col" className="pb-2.5 pr-3 font-semibold">
+                <th key={c} scope="col" className="pb-2.5 pe-3 font-semibold">
                   {c}
                 </th>
               ))}
@@ -117,7 +117,7 @@ function Table({ v }) {
                 {row.map((cell, i) => (
                   <td
                     key={i}
-                    className={`py-3 pr-3 ${i === row.length - 1 ? "font-semibold text-primary-dark" : "text-ink"}`}
+                    className={`py-3 pe-3 ${i === row.length - 1 ? "font-semibold text-primary-dark" : "text-ink"}`}
                   >
                     {cell}
                   </td>
@@ -138,7 +138,7 @@ function Settings({ v }) {
         {v.rows.map(([key, value]) => (
           <div key={key} className="flex items-center justify-between gap-4 border-b border-line/70 py-3 last:border-0">
             <dt className="text-[15px] text-muted">{key}</dt>
-            <dd className="text-right text-[15px] font-semibold text-ink">{value}</dd>
+            <dd className="text-end text-[15px] font-semibold text-ink">{value}</dd>
           </div>
         ))}
       </dl>
@@ -203,10 +203,11 @@ function Fraction({ v }) {
 }
 
 function Faces({ v }) {
+  const t = useVisualText();
   return (
     <Frame title={v.title} sample>
       <div className="mb-4 flex gap-2">
-        {["All", "Women", "Men"].map((f, i) => (
+        {t.faceFilters.map((f, i) => (
           <span
             key={f}
             className={`rounded-full px-3 py-1 text-sm font-semibold ${
@@ -245,18 +246,12 @@ function Photo({ v }) {
   );
 }
 
-const loopSteps = [
-  { n: "1", name: "Talk", line: "Student asks by voice or text, in Arabic or English" },
-  { n: "2", name: "Try an approach", line: "Guiding questions, a worked example, or error analysis" },
-  { n: "3", name: "Check", line: "Every explanation ends with a check question" },
-  { n: "4", name: "Adapt", line: "Slows down when stuck; weak topics become review", accent: true },
-  { n: "5", name: "Prove", line: "Every step is logged as evidence a teacher can check" },
-];
-
 function Loop() {
+  const t = useVisualText();
+  const loopSteps = t.loopSteps;
   return (
-    <figure className="w-full rounded-3xl bg-white p-5 text-left shadow-float sm:p-7">
-      <figcaption className="mb-5 text-[15px] font-semibold text-ink">Every answer changes what happens next</figcaption>
+    <figure className="w-full rounded-3xl bg-white p-5 text-start shadow-float sm:p-7">
+      <figcaption className="mb-5 text-[15px] font-semibold text-ink">{t.loopTitle}</figcaption>
       <ol className="flex flex-col gap-2">
         {loopSteps.map((s, i) => (
           <li key={s.n} className="flex flex-col items-stretch gap-2">
@@ -276,7 +271,7 @@ function Loop() {
       </ol>
       <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary-dark">
         <RotateCcw className="h-4 w-4" aria-hidden="true" />
-        The evidence shapes the next turn, the next day and the next lesson.
+        {t.loopNote}
       </p>
     </figure>
   );

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { RouterContext, isInternal, useRouter } from "./routerContext.js";
+import { RouterContext, isInternal, langOf, useRouter, withLang } from "./routerContext.js";
 
 // A small client-side router: the site has a handful of static pages, so the
 // History API is enough. The hosting server already serves index.html for
@@ -59,8 +59,11 @@ export function RouterProvider({ children }) {
 }
 
 // <Link to="/tutor"> for pages of this site; anything else renders a plain <a>.
-export function Link({ to, onClick, children, ...props }) {
-  const { navigate } = useRouter();
+// Internal links stay in the current language: on the Arabic site "/tutor"
+// becomes "/ar/tutor". Pass `lang` to link into a specific language instead.
+export function Link({ to: rawTo, lang, onClick, children, ...props }) {
+  const { navigate, path } = useRouter();
+  const to = withLang(rawTo, lang ?? langOf(path));
 
   if (!isInternal(to)) {
     return (

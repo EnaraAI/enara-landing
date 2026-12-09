@@ -2,13 +2,14 @@ import { ChevronRight } from "lucide-react";
 import Container from "./ui/Container.jsx";
 import { Link } from "../router.jsx";
 import useReveal from "../hooks/useReveal.js";
-import { pillars } from "../data/content.js";
+import { useContent } from "../data/index.js";
 
 export default function Pillars() {
+  const { pillars, ui } = useContent();
   const { ref, visible } = useReveal();
 
   return (
-    <section aria-label="What the tutor does" className="bg-white pb-24 sm:pb-32" ref={ref}>
+    <section aria-label={ui.pillarsAria} className="bg-white pb-24 sm:pb-32" ref={ref}>
       <Container className={`reveal grid gap-12 sm:grid-cols-3 sm:gap-10 ${visible ? "is-visible" : ""}`}>
         {pillars.map((p) => (
           <div key={p.word} className="flex flex-col gap-3">
@@ -18,8 +19,8 @@ export default function Pillars() {
               to={p.to}
               className="inline-flex w-fit items-center gap-0.5 text-[15px] font-semibold text-primary hover:text-primary-dark"
             >
-              Learn more
-              <span className="sr-only"> about how the tutor {p.word.toLowerCase().replace(".", "")}</span>
+              {ui.learnMore}
+              <span className="sr-only">{ui.pillarMore(p.word)}</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

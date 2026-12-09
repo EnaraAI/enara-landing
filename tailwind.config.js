@@ -29,9 +29,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Inter", "IBM Plex Sans Arabic", "system-ui", "sans-serif"],
         arabic: ["IBM Plex Sans Arabic", "Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        mono: ["JetBrains Mono", "IBM Plex Sans Arabic", "ui-monospace", "monospace"],
       },
       maxWidth: {
         container: "1280px",

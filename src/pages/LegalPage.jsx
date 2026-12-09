@@ -1,4 +1,5 @@
 import Container from "../components/ui/Container.jsx";
+import { useContent } from "../data/index.js";
 
 // Renders the Privacy Policy and Terms of Use from src/data/legal.js.
 // "[TO CONFIRM: …]" marks a fact the Enara team still has to supply; it is
@@ -26,6 +27,7 @@ function Paragraphs({ items }) {
 }
 
 export default function LegalPage({ page }) {
+  const { ui } = useContent();
   return (
     <section className="bg-white pb-28 pt-28 sm:pb-36 sm:pt-36">
       <Container>
@@ -34,7 +36,7 @@ export default function LegalPage({ page }) {
             {page.title}
           </h1>
           <p className="mt-4 text-sm text-muted">
-            Effective: <Text>{page.updated}</Text>
+            {ui.effective} <Text>{page.updated}</Text>
           </p>
           <p className="mt-8 text-lg leading-relaxed text-ink">{page.intro}</p>
 
@@ -46,7 +48,7 @@ export default function LegalPage({ page }) {
                 </h2>
                 <Paragraphs items={s.paragraphs} />
                 {s.list && (
-                  <ul className="flex list-disc flex-col gap-2.5 pl-5 marker:text-primary">
+                  <ul className="flex list-disc flex-col gap-2.5 ps-5 marker:text-primary">
                     {s.list.map((item) => (
                       <li
                         key={item}

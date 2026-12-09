@@ -2,14 +2,7 @@ import { forwardRef, useId, useImperativeHandle } from "react";
 import { Loader2, Video, VideoOff, WifiOff } from "lucide-react";
 import avatarPhoto from "../../assets/enara-avatar-tutor.jpg";
 import { useAnamAvatar } from "../hooks/useAnamAvatar.js";
-
-const STATE_LABEL = {
-  disconnected: "Avatar off",
-  connecting: "Connecting…",
-  connected: "Live",
-  error: "Connection error",
-  unavailable: "Avatar unavailable",
-};
+import { useContent } from "../../data/index.js";
 
 /**
  * The Anam avatar is opt-in: it only connects (a live, billed session) when
@@ -20,6 +13,7 @@ const STATE_LABEL = {
 const AvatarStage = forwardRef(function AvatarStage(_props, ref) {
   const videoElementId = useId().replace(/:/g, "");
   const { state, errorMessage, connect, disconnect, talk } = useAnamAvatar(videoElementId);
+  const labels = useContent().ui.avatar.stage;
 
   useImperativeHandle(ref, () => ({ talk, isConnected: state === "connected" }), [talk, state]);
 
@@ -29,7 +23,7 @@ const AvatarStage = forwardRef(function AvatarStage(_props, ref) {
     <div className="relative aspect-square w-full overflow-hidden rounded-card border border-white/10 bg-slate-900">
       <img
         src={avatarPhoto}
-        alt="ENARA avatar"
+        alt={labels.alt}
         className={`h-full w-full object-cover opacity-90 transition-opacity ${state === "connected" ? "opacity-0" : "opacity-90"}`}
         width={400}
         height={400}
@@ -43,22 +37,22 @@ const AvatarStage = forwardRef(function AvatarStage(_props, ref) {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
-      <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 backdrop-blur-sm">
+      <div className="absolute start-4 top-4 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 backdrop-blur-sm">
         <span
           className={`h-2 w-2 rounded-full ${
             state === "connected" ? "bg-emerald-500" : state === "connecting" ? "bg-amber-400 animate-pulse" : "bg-slate-400"
           }`}
           aria-hidden="true"
         />
-        <span className="font-mono text-[11px] font-semibold text-white">{STATE_LABEL[state]}</span>
+        <span className="font-mono text-[11px] font-semibold text-white">{labels[state]}</span>
       </div>
 
       <button
         type="button"
         onClick={isLive ? disconnect : connect}
         aria-pressed={isLive}
-        aria-label={isLive ? "Turn off live avatar" : "Turn on live avatar"}
-        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60"
+        aria-label={isLive ? labels.turnOff : labels.turnOn}
+        className="absolute end-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60"
       >
         {isLive ? <Video className="h-4 w-4" aria-hidden="true" /> : <VideoOff className="h-4 w-4" aria-hidden="true" />}
       </button>
