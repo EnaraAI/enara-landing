@@ -6,6 +6,8 @@ import HomePage from "./pages/HomePage.jsx";
 import DemoPage from "./pages/DemoPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import LegalPage from "./pages/LegalPage.jsx";
+import IntegrationPage from "./pages/IntegrationPage.jsx";
+import { integration } from "./data/integration.js";
 import { legalPages } from "./data/legal.js";
 import { pages } from "./data/pages.js";
 import { RouterProvider } from "./router.jsx";
@@ -21,6 +23,11 @@ const fixedPages = {
     render: () => <DemoPage />,
     title: "Book a demo · Enara",
     description: "See Enara with your own curriculum. Book a guided walkthrough for your school, centre or academy.",
+  },
+  "/integration": {
+    render: () => <IntegrationPage />,
+    title: `${integration.metaTitle} · Enara`,
+    description: integration.description,
   },
 };
 

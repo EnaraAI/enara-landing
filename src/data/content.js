@@ -174,7 +174,7 @@ export const footer = {
   contacts: [
     { label: "Partnership Inquiries", detail: "partnerships@enara.app", href: "mailto:partnerships@enara.app" },
     { label: "Product Demo", detail: "Book a demo", href: "/demo" },
-    { label: "Technical Integration", detail: "API & curriculum setup", href: "/#connect" },
+    { label: "Technical Integration", detail: "API & curriculum setup", href: "/integration" },
     { label: "Investor Relations", detail: "invest@enara.app", href: "mailto:invest@enara.app" },
   ],
   social: [
