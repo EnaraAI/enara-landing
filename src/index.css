@@ -105,3 +105,107 @@ body {
 [dir="rtl"] h2 {
   line-height: 1.3 !important;
 }
+
+/* "How it works" step visuals (HowItWorks.jsx). The still state below is the
+   finished picture; the loops run only inside a revealed step (.hiw-play)
+   and only when the visitor allows motion. */
+.hiw-file,
+.hiw-typing {
+  opacity: 0;
+}
+
+.hiw-speak > span {
+  transform: scaleY(0.45);
+}
+
+.hiw-bar {
+  transform-origin: left;
+}
+
+[dir="rtl"] .hiw-bar {
+  transform-origin: right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hiw-play .hiw-file {
+    animation: hiwFile 6s ease-in-out 0.4s infinite both;
+  }
+  .hiw-play .hiw-newrow {
+    animation: hiwRow 6s ease-out 0.4s infinite both;
+  }
+  .hiw-play .hiw-student {
+    animation: hiwStudent 7s ease-out 0.4s infinite both;
+  }
+  .hiw-play .hiw-typing {
+    animation: hiwTyping 7s linear 0.4s infinite both;
+  }
+  .hiw-play .hiw-dot {
+    animation: hiwDot 0.9s ease-in-out infinite;
+  }
+  .hiw-play .hiw-tutor {
+    animation: hiwTutor 7s ease-out 0.4s infinite both;
+  }
+  .hiw-play .hiw-speak > span {
+    animation: hiwSound 0.9s ease-in-out infinite;
+  }
+  .hiw-play .hiw-bar {
+    animation: hiwBar 8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s infinite both;
+  }
+  .hiw-play .hiw-chip {
+    animation: hiwChip 8s ease-out 0.4s infinite both;
+  }
+}
+
+@keyframes hiwFile {
+  0% { opacity: 0; transform: translateY(-56px); }
+  12% { opacity: 1; }
+  32%, 42% { opacity: 1; transform: translateY(0); }
+  54%, 100% { opacity: 0; transform: translateY(44px) scale(0.8); }
+}
+
+@keyframes hiwRow {
+  0%, 48% { opacity: 0; transform: translateY(-6px); }
+  58%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes hiwStudent {
+  0% { opacity: 0; transform: translateY(10px); }
+  10%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes hiwTyping {
+  0%, 16% { opacity: 0; }
+  20%, 40% { opacity: 1; }
+  44%, 100% { opacity: 0; }
+}
+
+@keyframes hiwDot {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes hiwTutor {
+  0%, 42% { opacity: 0; transform: translateY(10px); }
+  50%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes hiwBar {
+  0% { opacity: 0; transform: scaleX(0); }
+  6% { opacity: 1; }
+  34%, 92% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes hiwChip {
+  0%, 30% { opacity: 0; transform: scale(0.9); }
+  38%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes hiwSound {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}

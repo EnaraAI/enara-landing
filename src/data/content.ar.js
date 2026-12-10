@@ -86,6 +86,44 @@ export const mastery = {
   ],
 };
 
+// "How it works" (Arabic). Visual labels are an illustrative sample.
+export const howItWorks = {
+  eyebrow: "كيف تعمل",
+  heading: "كيف تعمل إنارة، في ثلاث خطوات.",
+  liveCta: "تحدّث مع المعلّم الذكي مباشرةً",
+  steps: [
+    {
+      title: "ترفع المدرسة منهجها.",
+      body: "الدروس والملاحظات والملفات، ليبقى المعلّم الذكي ضمن ما تدرّسه مدرستك.",
+    },
+    {
+      title: "يتحدّث الطلاب مع المعلّم الذكي.",
+      body: "بالعربية أو الإنجليزية، بالصوت أو بالكتابة، في أي وقت.",
+    },
+    {
+      title: "يرى المعلّمون الصف كاملًا.",
+      body: "من يسير على المسار، ومن يحتاج إلى مساعدة، وما الذي يجب إعادة شرحه.",
+    },
+  ],
+  visuals: {
+    course: "رياضيات الصف 5",
+    lessons: ["الدرس 1 · الكسور", "الدرس 2 · مقارنة الكسور"],
+    file: "ملاحظات الدرس",
+    fileType: "PDF",
+    added: "أُضيف",
+    voice: "بالصوت",
+    tutorName: "إنارة",
+    tutorImageAlt: "المعلّم الذكي من إنارة",
+    classTitle: "الصف 5 · عرض الصف",
+    sample: "مثال",
+    students: [
+      { name: "سارة", value: 88, status: "على المسار", tone: "on" },
+      { name: "عمر", value: 54, status: "يحتاج إلى مساعدة", tone: "help" },
+      { name: "لينا", value: 30, status: "أعِد الشرح", tone: "again" },
+    ],
+  },
+};
+
 export const avatarSection = {
   eyebrow: "المعلّم الذكي المباشر",
   heading: "تحدّث مع إنارة الآن.",

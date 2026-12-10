@@ -87,6 +87,45 @@ export const mastery = {
   ],
 };
 
+// "How it works" in three animated steps. Visual labels are an illustrative
+// sample, not real school data.
+export const howItWorks = {
+  eyebrow: "How it works",
+  heading: "How Enara works, in three steps.",
+  liveCta: "Talk to the tutor live",
+  steps: [
+    {
+      title: "The school uploads its curriculum.",
+      body: "Lessons, notes and files go in, so the tutor stays within what your school teaches.",
+    },
+    {
+      title: "Students talk to the tutor.",
+      body: "In Arabic or English, by voice or text, at any hour.",
+    },
+    {
+      title: "Teachers see the class.",
+      body: "Who's on track, who needs help, and what to teach again.",
+    },
+  ],
+  visuals: {
+    course: "Grade 5 Maths",
+    lessons: ["Lesson 1 · Fractions", "Lesson 2 · Comparing fractions"],
+    file: "Lesson notes",
+    fileType: "PDF",
+    added: "Added",
+    voice: "Voice",
+    tutorName: "Enara",
+    tutorImageAlt: "The Enara tutor",
+    classTitle: "Grade 5 · Class view",
+    sample: "Sample",
+    students: [
+      { name: "Sara", value: 88, status: "On track", tone: "on" },
+      { name: "Omar", value: 54, status: "Needs help", tone: "help" },
+      { name: "Lina", value: 30, status: "Teach again", tone: "again" },
+    ],
+  },
+};
+
 export const avatarSection = {
   eyebrow: "Live tutor",
   heading: "Talk to Enara now.",
