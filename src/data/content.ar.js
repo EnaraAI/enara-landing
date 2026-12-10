@@ -86,6 +86,25 @@ export const mastery = {
   ],
 };
 
+// "Why Enara" stats band (Arabic). See content.js for the source note.
+export const whyNumbers = {
+  eyebrow: "لماذا إنارة",
+  heading: "ما يفعله المعلّم الذكي، بالأرقام.",
+  stats: [
+    { value: "91%", label: "من الردود تناسب مستوى الطالب، من A1 إلى B2.", tested: true },
+    { value: "0", label: "مفتاح إجابة عُرض على المعلّم الذكي، في كل جولة اختبار.", tested: true },
+    {
+      from: "47%",
+      to: "70%",
+      label: "إجابات يحتفظ بها المعلّم حتى يحاول الطالب أولًا، في اختبار متعدد المهارات.",
+      tested: true,
+    },
+    { value: "5 + 2", label: "موجودون بالفعل في 5 مدارس ومركزين تعليميين." },
+  ],
+  footnote: "* قيست في اختبارات آلية مع طلاب افتراضيين، لا مع طلاب حقيقيين.",
+  liveCta: "تحدّث مع المعلّم الذكي مباشرةً",
+};
+
 export const avatarSection = {
   eyebrow: "المعلّم الذكي المباشر",
   heading: "تحدّث مع إنارة الآن.",

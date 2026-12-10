@@ -87,6 +87,27 @@ export const mastery = {
   ],
 };
 
+// "Why Enara" stats band. The first three figures come from automated tests
+// with simulated (AI) students, not real students (source:
+// enara-staging-alpha docs/ENARA_TUTOR_CAPABILITIES.md). The footnote must say so.
+export const whyNumbers = {
+  eyebrow: "Why Enara",
+  heading: "What the tutor does, in numbers.",
+  stats: [
+    { value: "91%", label: "of replies fit the student's level, from A1 to B2.", tested: true },
+    { value: "0", label: "answer keys shown to the AI tutor, in every test run.", tested: true },
+    {
+      from: "47%",
+      to: "70%",
+      label: "Answers held back until the student tries first, in a multi-skill test.",
+      tested: true,
+    },
+    { value: "5 + 2", label: "Already in 5 schools and 2 learning centres." },
+  ],
+  footnote: "* Measured in automated tests with simulated students, not real students.",
+  liveCta: "Talk to the tutor live",
+};
+
 export const avatarSection = {
   eyebrow: "Live tutor",
   heading: "Talk to Enara now.",
