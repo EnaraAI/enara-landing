@@ -4,8 +4,8 @@ import Highlight from "./ui/Highlight.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { useContent } from "../data/index.js";
 
-// "Why Enara": a plain stats band. Figures marked `tested` come from
-// automated tests with simulated students; the footnote says so on screen.
+// "Why Enara": a plain stats band. Figures marked `tested` come from a
+// controlled experiment with simulated students; the footnote says so on screen.
 export default function WhyNumbers() {
   const { whyNumbers } = useContent();
   const { ref, visible } = useReveal();
@@ -55,6 +55,16 @@ export default function WhyNumbers() {
                     <ArrowRight className="h-6 w-6 shrink-0 self-center text-primary-soft" aria-hidden="true" />
                     <span dir="ltr" className="text-6xl lg:text-[3.6rem]">
                       {stat.to}
+                    </span>
+                  </>
+                ) : stat.compare ? (
+                  <>
+                    <span dir="ltr" className="text-6xl lg:text-[3.3rem]">
+                      {stat.value}
+                    </span>
+                    <span className="self-center text-base font-semibold tracking-normal text-primary-soft">{stat.vs}</span>
+                    <span dir="ltr" className="text-3xl text-primary-soft lg:text-[1.9rem]">
+                      {stat.compare}
                     </span>
                   </>
                 ) : (
