@@ -87,6 +87,40 @@ export const mastery = {
   ],
 };
 
+// "Enara in numbers": capabilities only. Keep test counts and simulation
+// results off the public site. Change "starting with Moodle" once another
+// LMS connection is built.
+export const numbers = {
+  eyebrow: "Enara in numbers",
+  heading: "What Enara does.",
+  body: "Built into the tutor for every student.",
+  cards: [
+    {
+      stat: [{ text: "2", accent: true }, { text: "languages" }],
+      title: "Arabic and English.",
+      body: "Every subject, in either language.",
+      switchLabels: ["English", "العربية"],
+    },
+    {
+      stat: [{ text: "28", accent: true }, { text: "approaches" }],
+      title: "Matched to each student.",
+      body: "Picked turn by turn from their own record.",
+      note: "23 teaching methods plus 5 of Enara's own.",
+    },
+    {
+      stat: [{ text: "Every" }, { text: "skill", accent: true }],
+      title: "Mastery, tracked skill by skill.",
+      body: "Rises with right answers, fades with time.",
+    },
+    {
+      stat: [{ text: "30", accent: true }, { text: "seconds" }],
+      title: "Connects to your LMS in about 30 seconds.",
+      body: "Starting with Moodle.",
+      steps: ["Invite", "Connected", "First grade"],
+    },
+  ],
+};
+
 export const avatarSection = {
   eyebrow: "Live tutor",
   heading: "Talk to Enara now.",
