@@ -14,7 +14,7 @@ const APPROACHES_TRYING = new Set([3, 6, 10, 13, 17, 24]);
 
 function Stat({ parts }) {
   return (
-    <p className="text-5xl font-extrabold leading-none tracking-[-0.04em] sm:text-6xl">
+    <p className="text-4xl font-extrabold leading-none tracking-[-0.04em] sm:text-6xl">
       {parts.map((part, i) => (
         <span key={i} className={part.accent ? "text-primary" : "text-ink"}>
           {i > 0 ? " " : ""}
@@ -27,25 +27,34 @@ function Stat({ parts }) {
 
 function Card({ index, card, children }) {
   return (
-    <li className="flex flex-col rounded-3xl bg-white p-6 text-start shadow-float sm:p-9">
+    <li className="flex flex-col rounded-3xl bg-white p-5 text-start shadow-float sm:p-9">
       <span className="font-mono text-sm font-semibold text-primary">{String(index + 1).padStart(2, "0")}</span>
       <div className="mt-3">
         <Stat parts={card.stat} />
       </div>
-      <h3 className="mt-6 text-2xl font-bold tracking-tight text-ink">{card.title}</h3>
+      <h3 className="mt-5 text-xl font-bold tracking-tight text-ink sm:mt-6 sm:text-2xl">{card.title}</h3>
       {card.body ? <p className="mt-2 text-[17px] leading-relaxed text-muted">{card.body}</p> : null}
-      <div className="mt-8 flex flex-1 flex-col justify-end">{children}</div>
+      <div className="mt-6 flex flex-1 flex-col justify-end sm:mt-8">{children}</div>
     </li>
   );
 }
 
-function LanguageSwitch({ labels }) {
+function LanguageSwitch({ labels, active = 0 }) {
+  // labels[0] is English, labels[1] is Arabic; `active` picks the highlighted one.
   return (
     <div className="inline-flex w-fit rounded-full bg-slate-100 p-1" aria-hidden="true">
-      <span className="rounded-full bg-primary px-7 py-2.5 text-[17px] font-semibold text-white">{labels[0]}</span>
-      <span className="px-7 py-2.5 font-arabic text-[17px] font-semibold text-ink" lang="ar" dir="rtl">
-        {labels[1]}
-      </span>
+      {labels.map((label, i) => (
+        <span
+          key={label}
+          className={`rounded-full px-7 py-2.5 text-[17px] font-semibold ${
+            i === active ? "bg-primary text-white" : "text-ink"
+          } ${i === 1 ? "font-arabic" : ""}`}
+          lang={i === 1 ? "ar" : "en"}
+          dir={i === 1 ? "rtl" : "ltr"}
+        >
+          {label}
+        </span>
+      ))}
     </div>
   );
 }
@@ -68,29 +77,30 @@ function ApproachGrid({ note }) {
   );
 }
 
-function SkillBars({ rows, sampleLabel }) {
+// A sample mastery line for one skill: it steps up with each right answer,
+// slowly fades, then rises again after a review. Decorative only; it flips
+// in Arabic so time runs right to left.
+const CURVE =
+  "M4 92 C28 92 30 70 44 70 C58 70 62 48 80 48 C98 48 102 28 120 28 C160 28 190 54 222 56 C238 56 236 22 252 22 C280 22 298 30 316 34";
+const ANSWERS = [
+  [44, 70],
+  [80, 48],
+  [120, 28],
+  [252, 22],
+];
+
+function MasteryCurve({ sampleLabel }) {
   return (
     <div className="flex flex-col gap-4">
-      <ul className="flex flex-col gap-4">
-        {rows.map((row) => (
-          <li key={row.skill} className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-4 text-[15px]">
-              <span className="text-ink">{row.skill}</span>
-              <strong className={row.statusTone}>{row.status}</strong>
-            </div>
-            <div
-              className="h-2 rounded-full bg-slate-100"
-              role="meter"
-              aria-label={`${row.skill} mastery`}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={row.value}
-            >
-              <div className={`h-2 rounded-full ${row.bar}`} style={{ width: `${row.value}%` }} />
-            </div>
-          </li>
+      <svg viewBox="0 0 320 104" className="h-auto w-full rtl:-scale-x-100" aria-hidden="true">
+        <line x1="4" y1="100" x2="316" y2="100" className="stroke-slate-200" strokeWidth="2" />
+        <line x1="4" y1="24" x2="316" y2="24" className="stroke-slate-200" strokeWidth="2" strokeDasharray="4 6" />
+        <path d={`${CURVE} L316 100 L4 100 Z`} className="fill-primary/10" />
+        <path d={CURVE} fill="none" className="stroke-primary" strokeWidth="4" strokeLinecap="round" />
+        {ANSWERS.map(([cx, cy]) => (
+          <circle key={cx} cx={cx} cy={cy} r="7" className="fill-white stroke-primary" strokeWidth="4" />
         ))}
-      </ul>
+      </svg>
       <span className="text-sm text-slate-400">{sampleLabel}</span>
     </div>
   );
@@ -120,10 +130,10 @@ export default function Numbers() {
   const [languages, approaches, skills, lms] = numbers.cards;
 
   return (
-    <section id="numbers" className="bg-white pb-24 sm:pb-32" ref={ref}>
+    <section id="numbers" className="scroll-mt-24 bg-white sm:pb-32" ref={ref}>
       <Container className="max-w-[1360px]">
         <div
-          className={`reveal flex flex-col items-center gap-12 rounded-panel bg-mist px-5 py-16 text-center sm:rounded-stage sm:px-12 sm:py-20 ${
+          className={`reveal flex flex-col items-center gap-10 rounded-panel bg-mist px-4 py-12 text-center sm:gap-12 sm:rounded-stage sm:px-12 sm:py-20 ${
             visible ? "is-visible" : ""
           }`}
         >
@@ -135,15 +145,15 @@ export default function Numbers() {
             <p className="max-w-xl text-lg leading-relaxed text-muted">{numbers.body}</p>
           </div>
 
-          <ul className="grid w-full max-w-5xl gap-6 md:grid-cols-2">
+          <ul className="grid w-full max-w-5xl gap-4 sm:gap-6 md:grid-cols-2">
             <Card index={0} card={languages}>
-              <LanguageSwitch labels={languages.switchLabels} />
+              <LanguageSwitch labels={languages.switchLabels} active={languages.switchActive} />
             </Card>
             <Card index={1} card={approaches}>
               <ApproachGrid note={approaches.note} />
             </Card>
             <Card index={2} card={skills}>
-              <SkillBars rows={mastery.rows} sampleLabel={mastery.sampleLabel} />
+              <MasteryCurve sampleLabel={mastery.sampleLabel} />
             </Card>
             <Card index={3} card={lms}>
               <ConnectSteps steps={lms.steps} />
