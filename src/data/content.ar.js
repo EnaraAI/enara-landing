@@ -94,10 +94,11 @@ export const numbers = {
   body: "مدمجة في المعلّم الذكي لكل طالب.",
   cards: [
     {
-      stat: [{ text: "2", accent: true }, { text: "لغة" }],
+      stat: [{ text: "لغتان", accent: true }],
       title: "العربية والإنجليزية.",
       body: "كل مادة، بأيٍّ من اللغتين.",
       switchLabels: ["English", "العربية"],
+      switchActive: 1,
     },
     {
       stat: [{ text: "28", accent: true }, { text: "أسلوبًا" }],
