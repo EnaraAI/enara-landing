@@ -17,17 +17,17 @@
   "redirects": [
     {
       "source": "/app",
-      "destination": "https://test.enara.app/",
+      "destination": "https://lms-test.enara.app/",
       "permanent": false
     },
     {
       "source": "/app/login",
-      "destination": "https://test.enara.app/",
+      "destination": "https://lms-test.enara.app/",
       "permanent": false
     },
     {
       "source": "/app/:path*",
-      "destination": "https://test.enara.app/:path*",
+      "destination": "https://lms-test.enara.app/:path*",
       "permanent": false
     }
   ]

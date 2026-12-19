@@ -1,7 +1,7 @@
 // URLs of the enara-platform app that landing-page CTAs send visitors to.
 // Authentication lives entirely in enara-platform -- this project never
 // implements its own login.
-const FALLBACK_APP_URL = "https://test.enara.app";
+const FALLBACK_APP_URL = "https://lms-test.enara.app";
 
 const APP_URL = (import.meta.env.VITE_APP_URL || FALLBACK_APP_URL).replace(/\/+$/, "");
 
